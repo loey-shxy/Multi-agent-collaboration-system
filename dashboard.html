@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RaceTeam · 研发监控</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7fc;--panel:#ffffff;--line:#e0e7f1;--text:#192940;--muted:#586b84;--a:#2457cf;--green:#08775c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;display:grid;grid-template-columns:224px minmax(0,1fr);height:100dvh}aside,header{background:#ffffff}aside{display:flex;flex-direction:column;border-right:1px solid var(--line);padding:0 15px 24px}.brand{height:86px;font:italic 800 23px Arial;letter-spacing:-.8px;padding-left:10px}.brand svg{width:35px;height:35px}.row,.brand,nav a,header,.person,.heading{display:flex;align-items:center;gap:12px}nav{display:grid;gap:8px}a{text-decoration:none;color:var(--a)}nav a{border-radius:9px;color:#475b75;padding:13px;font-weight:600}nav a:hover,.item:hover,tr:hover{background:#f6f9ff}nav .active{background:#eaf1ff;color:var(--a);box-shadow:inset 3px 0 var(--a)}svg{width:20px;height:20px;flex:none}nav b{margin-left:auto;background:#4266bc10;padding:0 7px;border-radius:6px;font:13px/22px Consolas}aside footer{margin-top:auto;border-top:1px solid var(--line);padding:22px 10px 0}.caption{font-size:11px;letter-spacing:2px;color:var(--muted);padding:22px 12px 12px}main{overflow:auto}header{min-height:76px;border-bottom:1px solid var(--line);padding:14px 2.3vw;position:sticky;top:0;z-index:3}h1,h2,h3,p{margin:0}h1{font-size:21px}h2{font-size:16px}h3{font-size:20px}.push{margin-left:auto}small,time,.sub{font-size:13px;color:var(--muted)}button,select,textarea{background:#ffffff;color:var(--text);font:inherit;padding:8px 13px;border-radius:8px;border:1px solid #cdd8e8}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--a)}button:disabled{opacity:.45;cursor:default}.primary{background:var(--a);color:#ffffff;font-weight:700;border-color:transparent}.primary:hover{background:#1946b3}#full{padding:9px;display:grid;place-items:center}article{padding:24px 2.3vw 36px}section,dialog,.metric{box-shadow:0 3px 12px #28467a06;background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0}section{overflow:hidden}.heading{padding:16px 21px;min-height:60px;border-bottom:1px solid var(--line)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.metric{padding:18px 21px;position:relative}.metric strong{display:block;font:600 31px/1.5 Consolas,monospace}.metric svg{position:absolute;right:17px;top:17px;width:34px;height:34px;padding:7px;border-radius:9px;background:#5076c30d}.pill{display:inline-flex;align-items:center;font-size:13px;white-space:nowrap;color:var(--muted)}.dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:currentColor;margin-right:7px}.ok,#status{color:var(--green)}.go,.accent{color:var(--a)}.bad,#err,#status.off{color:#bc353f}.go .dot{box-shadow:0 0 0 4px #2457cf16}.face{width:39px;height:39px;border-radius:11px}.table{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{padding:15px 21px;border-bottom:1px solid var(--line)}th{font-weight:400;background:#f7f9fd;color:var(--muted);font-size:13px;padding-block:10px}tr:last-child td{border:none}td:last-child,th:last-child{text-align:right}.person small{display:block;font-size:11px;letter-spacing:1px}.stack{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.lower,.detail,.history{display:grid;gap:20px;grid-template-columns:1.45fr 1fr;align-items:start}.history{grid-template-columns:275px minmax(0,1fr)}.detail{grid-template-columns:minmax(0,1.8fr) minmax(265px,1fr)}.history .detail{grid-template-columns:1fr}.history .progress{display:none}.item{display:block;padding:16px 19px;border-bottom:1px solid var(--line);color:inherit;overflow-wrap:anywhere}.item.active{background:#eaf1ff;box-shadow:inset 3px 0 var(--a)}.item small{display:block;margin-top:5px}.item:last-child{border:0}.item b{font-size:15px}#list{max-height:calc(100dvh - 130px);overflow:auto}.pad{padding:21px}.timer{font:600 27px Consolas,monospace;color:var(--a);letter-spacing:1px}.bar{height:7px;background:#e5ebf5;border-radius:9px;overflow:hidden;margin-top:9px}.bar i{display:block;background:var(--a);height:100%}.segment{display:flex;height:10px;gap:3px;margin:16px 0 20px;border-radius:4px;overflow:hidden}.segment i{min-width:2px}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.post{display:flex;gap:13px;padding:17px 21px;border-bottom:1px solid var(--line)}.post:last-child{border:0}.msg{min-width:0;flex:1}.msg p,.desc{white-space:pre-line;overflow-wrap:anywhere;color:#415570;margin-top:6px}.desc{font-size:13px;margin-bottom:15px}summary{color:var(--a);margin-top:6px;font-size:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:9px;padding:14px;color:#324969}.empty{padding:65px 18px;text-align:center;color:var(--muted)}.empty h2{color:var(--text);margin-bottom:8px}.empty a{display:inline-block;margin-top:14px}.step{padding:14px 19px;border-bottom:1px solid var(--line)}.step:last-child{border:0}.step small{display:block}.step .face{width:33px;height:33px}.heading select{font-size:13px;padding:5px 8px}.mono,time{font-family:Consolas,monospace}.topline{margin-bottom:12px;flex-wrap:wrap}.topline h3{overflow-wrap:anywhere}dialog{width:min(480px,94%);padding:25px;color:inherit}dialog::backdrop{background:#17294255}textarea{width:100%;resize:vertical;margin:15px 0}#err{margin:10px 0}[hidden]{display:none!important}
+@media(max-width:1250px){body{grid-template-columns:194px minmax(0,1fr)}aside{padding-inline:10px}td,th{padding-inline:13px}.metric{padding:15px}.metric strong{font-size:26px}.lower{grid-template-columns:1fr 1fr}.history{grid-template-columns:224px minmax(0,1fr)}}
+@media(max-width:1050px){.metrics{grid-template-columns:1fr 1fr}.lower,.detail,.history{grid-template-columns:minmax(0,1fr)}#list{max-height:225px}.opt{display:none}}
+@media(max-width:760px){body{display:block;height:auto}aside{padding:0 10px 10px;border:0}aside footer,.caption,nav svg,nav b,#now{display:none}#status{margin-left:auto}.brand{height:58px}nav{grid-template-columns:repeat(3,1fr);gap:3px}nav a{font-size:13px;padding:10px 2px;justify-content:center}main{overflow:visible}header{min-height:60px;gap:8px;padding:9px 12px}h1{font-size:16px}article{padding:12px}.metrics,.stack,.history,.lower,.detail{gap:12px}.metric svg{width:26px;height:26px;top:10px;right:10px;padding:4px}.metric strong{font-size:23px}.metric{padding:12px}.post,.heading,.pad{padding:14px}.post .row{flex-wrap:wrap;gap:5px}.face{width:31px;height:31px}.timer{font-size:21px}.wide{display:none}#new{padding:7px 10px}#status{font-size:12px}.split{font-size:12px}#count{display:none}td,th{padding:12px 9px}.person{gap:6px}td{font-size:13px}.post{gap:9px}}
+</style>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2457cf"/><path fill="#ffffff" d="M6 27l9-16h5l-9 16zm8 0 9-16h8l-3 5h-4l-6 11zm8 0 5-8h6l-5 8z"/></svg>RaceTeam</div>
+<div class="caption">研发工作台</div>
+<nav id="nav"></nav>
+<footer><b>本地工作区</b><br><small>自动刷新 · 每秒一次</small></footer>
+</aside>
+<main>
+<header><h1 id="title">AI 岗位管理</h1><time id="now" class="push"></time><span id="status">连接中</span><button id="full" title="切换全屏" aria-label="切换全屏"></button><button class="primary" id="new" disabled>＋ 新建任务</button></header>
+<article>
+<div class="stack" id="roles"></div>
+<div id="tasks" hidden>
+<section id="list"></section>
+<div class="stack">
+<div id="summary"></div>
+<div id="detail" class="detail">
+<section><div class="heading"><h2 id="channel"></h2><small id="count"></small><select id="filter" class="push" aria-label="筛选沟通记录"><option value="0">全部岗位</option><option value="1">项目经理</option><option value="2">产品经理</option><option value="3">程序员</option><option value="4">测试员</option></select></div><div id="log"></div></section>
+<section class="progress"><div class="heading"><h2>岗位进度</h2><small id="round" class="push"></small></div><div id="steps"></div></section>
+</div></div></div>
+</article></main>
+<dialog id="form"><h2>新建赛车关卡任务</h2><textarea rows="5" id="task" aria-label="关卡需求" maxlength="1000"></textarea><small>将调用本机 Codex，消耗模型额度。验收通过后会自动替换当前赛道，原有运行记录保留。</small><div id="err"></div><div class="row"><button class="push" id="cancel">取消</button><button class="primary" id="send">开始协作</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), names=['系统','项目经理','产品经理','程序员','测试员']
+const stages=['','拆解任务与验收目标','编写产品需求','编写关卡与计分规则','审核实测与关卡']
+const colors=['#73859e','#537bf2','#9962dd','#13a39d','#e99831']
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const clock=t=>new Date(t*1000).toLocaleTimeString('zh-CN',{hour12:false})
+const date=s=>s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+'  '+s.slice(9,11)+':'+s.slice(11,13)+':'+s.slice(13,15)
+
+const badge=(s,c)=>'<span class="pill '+c+'"><i class="dot"></i>'+s+'</span>'
+function avatar(i){
+ const c=colors[i]
+ const mark=['M18 16h12M18 21h12','M24 13V6M21 6h6','M12 18l-4-6M36 18l4-6','M11 22H6v8h5M37 22h5v8h-5','M17 14l-3-6M31 14l3-6'][i]
+ return `<svg class="face" viewBox="0 0 48 48"><rect width="48" height="48" fill="${c}" opacity=".14"/><path d="${mark}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><rect x="9" y="13" width="30" height="25" rx="9" fill="${c}"/><rect x="12" y="17" width="24" height="15" rx="6" fill="#18223c"/><path d="M19 23v3M29 23v3" stroke="white" stroke-linecap="round" stroke-width="3"/><path d="M21 35h6" stroke="white" stroke-width="1.5"/></svg>`
+}
+function message(e){
+ const d=e.data||{}, i=e.role
+ if(e.kind==='task')return ['任务发起人','项目经理',e.data]
+ if(e.kind==='start')return [names[i],'','开始'+stages[i]]
+ if(e.kind==='done')return ['系统','全体成员','验收通过，已更新游戏赛道。']
+ if(e.kind==='error')return [names[i],'任务中止',e.data]
+ if(e.kind==='retry')return ['测试反馈','程序员','第 '+e.cycle+' 轮未通过，请返修。'+[d.errors,d.issues].flat().filter(Boolean).join('；')]
+ if(e.kind==='report')return ['模拟引擎','测试员',d.errors?.length?'检查未通过：'+d.errors.join('；'):d.simulation?'无伤通关，用时 '+d.simulation.seconds+' 秒，共 '+d.simulation.waves+' 波车流，得分 '+d.simulation.score+'。':'关卡参数检查通过。']
+ if(i===1)return [names[i],names[2],[d.tasks].flat().join(' ')]
+ if(i===2)return [names[i],names[3],`《${d.title??'未提供'}》 · ${d.goal??'未提供'} 米 · ${d.lives??'未提供'} 条命\n${d.difficulty||''}`]
+ if(i===3)return [names[i],names[4],`提交第 ${e.cycle} 版《${d.title??'未提供'}》，${d.waves?.length||0} 波循环。巡航 ${d.cruise??'未提供'}，间隔 ${d.gap??'未提供'}，计分 ${d.points??'未提供'}。`]
+ return [names[4],'调度器',d.pass===true?'审核通过。':'审核未通过。'+[d.issues].flat().join('；')]
+}
+function feed(){
+ const f=+$('filter').value
+ const rows=state.events.map((e,k)=>({e,k,m:message(e)})).filter(({e,m})=>!f||e.role===f||m[1]===names[f]).reverse()
+ $('count').textContent=rows.length+' 条'
+ const open=new Set([...document.querySelectorAll('details[open]')].map(d=>d.id))
+ $('log').innerHTML=rows.map(({e,k,m})=>`<div class="post">${avatar(e.role)}<div class="msg"><div class="row"><b>${m[0]}</b><small>${m[1]?'→　'+m[1]:''}</small><time class="push">${clock(e.at)}</time></div><p>${esc(m[2])}</p>${e.data&&typeof e.data==='object'?`<details id="msg${k}" ${open.has('msg'+k)?'open':''}><summary>查看交付内容</summary><pre>${esc(JSON.stringify(e.data,null,2))}</pre></details>`:''}</div></div>`).join('')||'<div class="empty">暂无记录</div>'
+}
+$('filter').onchange=feed
+$('new').onclick=()=>{$('task').value=state.default;$('err').textContent='';$('form').showModal()}
+$('cancel').onclick=()=>$('form').close()
+$('send').onclick=async()=>{
+ $('send').disabled=true
+ try{
+ const res=await fetch('/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:$('task').value})})
+ const result=await res.json()
+ if(!res.ok)throw Error(result.error||'提交失败')
+ pending=result.id;location.hash='live';$('form').close();await poll()
+ }catch(e){$('err').textContent=e.message}finally{$('send').disabled=false}
+}
+const paths={
+ roles:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 1 0 8 4 4 0 1 1 0-8M17 4q6 3 0 7M18 15q4 1 4 6',
+ history:'M21 12a9 9 0 1 1-5-8M8 11l4 4L22 5',
+ live:'M2 12h5l3-8 4 16 3-8h5',
+ time:'M12 3a9 9 0 1 0 .01 0M12 7v5l4 2',
+ full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6'
+}
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
+const pages={roles:'AI 岗位管理',history:'已完成的任务',live:'正在进行的任务'}
+const ids=[1,2,3,4], archive=new Map()
+let state, latest, pending='', previous='', serial=0, key='', online=false
+const elapsed=n=>[Math.floor(n/3600),Math.floor(n/60)%60,Math.floor(n)%60].map(x=>String(Math.max(0,x)).padStart(2,'0')).join(':')
+const timer=t=>`<span data-start="${t}">${elapsed(Date.now()/1000-t)}</span>`
+function tick(){
+ $('now').textContent=clock(Date.now()/1000)
+ if(online)document.querySelectorAll('[data-start]').forEach(el=>el.textContent=elapsed(Date.now()/1000-el.dataset.start))
+}
+function describe(s){
+ const ev=s.events,last=ev.at(-1)||{},cycle=last.cycle||1
+ const output=i=>ev.findLast(e=>e.kind==='output'&&e.role===i)
+ const passed=last.kind==='done'||(s.legacy&&output(4)?.data.pass===true&&!ev.findLast(e=>e.kind==='report')?.data.errors?.length)
+ const live=!!ev.length&&!s.legacy&&!passed&&last.kind!=='error'
+ const title=output(3)?.data.title||output(2)?.data.title||'赛车关卡开发'
+ const task=ev.find(e=>e.kind==='task')
+ const total=task?(live?timer(task.at):elapsed(last.at-task.at)):'未记录'
+ const roles=ids.map(i=>{
+   const start=ev.findLast(e=>e.role===i&&e.kind==='start'), end=output(i)
+   const active=live&&last.kind==='start'&&last.role===i
+   const waiting=i>=3&&(last.kind==='retry'||(end?.cycle||0)<cycle)
+   const ok=!!end&&!waiting&&!active&&(i!==4||passed)
+   const status=active?(cycle>1&&i===3?'返修中':'工作中'):ok?'已完成':live?'等待中':'已停止'
+   const spent=ev.filter(e=>e.role===i&&e.kind==='output').reduce((sum,e)=>{
+     const begin=ev.find(x=>x.role===i&&x.cycle===e.cycle&&x.kind==='start')
+     return sum+(begin?Math.max(0,e.at-begin.at):0)
+   },0)
+   return {i,active,ok,status,start,end,spent,tm:active?timer(start.at):start&&end&&!waiting?elapsed(spent):'—'}
+ })
+ return {...s,last,cycle,passed,live,title,task,total,roles,done:roles.filter(x=>x.ok).length}
+}
+const route=s=>s.live?'#live':'#history/'+s.id
+const tag=s=>s.live?badge('进行中','go'):s.passed?badge('已完成','ok'):badge('已中止','bad')
+const metric=(k,label,value,color)=>`<div class="metric"><span style="color:${color}">${icon(k)}</span><small>${label}</small><strong style="color:${color}">${value}</strong></div>`
+function overview(s,all){
+ const working=s.roles.filter(r=>r.active).length
+ const latestCompleted=all.find(a=>a.passed)
+ const reference=s.live?s:latestCompleted||s
+ const total=reference.roles.reduce((a,r)=>a+r.spent,0)
+ const rows=s.roles.map(r=>{
+   const {i,active}=r
+   const recent=all.find(a=>a.roles[i-1].end)
+   const when=recent?.roles[i-1].end.at
+   const link=s.live?s:recent
+   return `<tr><td><div class="person">${avatar(i)}<div><b>${names[i]}</b><small>AI – 0${i}</small></div></div></td>
+   <td>${active?badge(r.status,'go'):s.live&&!r.ok?badge('等待中',''):badge('空闲','ok')}</td>
+   <td class="wide">${stages[i]}</td><td class="opt">${s.live?esc(s.title):'—'}</td>
+   <td class="mono wide">${active?r.tm:'—'}</td><td class="opt">${when?date(recent.id).slice(5,10)+'　'+clock(when):'—'}</td>
+   <td>${link?`<a href="${route(link)}/${i}">查看沟通 ›</a>`:'—'}</td></tr>`
+ }).join('')
+ $('roles').innerHTML=`<div class="metrics">
+ ${metric('roles','AI 岗位总数',4,'#192940')}${metric('live','工作中',working,'var(--a)')}
+ ${metric('history','空闲',s.live?s.roles.filter(r=>r.ok).length:4,'var(--green)')}
+ ${metric('time',s.live?'当前任务计时':'最近任务用时',s.total,'#a25206')}</div>
+ <section><div class="heading"><h2>岗位状态</h2><small class="push">${s.live?'等待中 '+s.roles.filter(r=>!r.active&&!r.ok).length+' 个':'当前无进行中的任务'}</small></div>
+ <div class="table"><table><thead><tr><th>AI 岗位</th><th>状态</th><th class="wide">岗位职责</th><th class="opt">当前任务</th><th class="wide">本轮计时</th><th class="opt">最近交付</th><th>沟通记录</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+ <div class="lower"><section><div class="heading"><h2>最近任务</h2><a class="push" href="#history">查看历史 ›</a></div>
+ ${all.slice(0,4).map(a=>`<a class="item" href="${route(a)}"><div class="row"><b>${esc(a.title)}</b><span class="push">${tag(a)}</span></div><small>${date(a.id)}　·　第 ${a.cycle} 轮</small></a>`).join('')||'<div class="empty">暂无任务</div>'}</section>
+ <section><div class="heading"><h2>岗位用时</h2><small class="push">${esc(reference.id?reference.title:'')}</small></div>
+ <div class="pad"><small>已交付轮次累计</small><div class="segment">${reference.roles.map(r=>r.spent?`<i style="flex:${r.spent};background:${colors[r.i]}"></i>`:'').join('')}</div>
+ <div class="split">${reference.roles.map(r=>`<div><i class="dot" style="color:${colors[r.i]}"></i>${names[r.i]}　<time>${r.start&&r.end?elapsed(r.spent):'—'}</time></div>`).join('')}</div>${!total?'<p class="desc">暂无用时记录</p>':''}</div></section></div>`
+}
+function taskView(s,live,all,filter){
+ $('tasks').className=live?'':'history'
+ $('list').hidden=live
+ if(!live)$('list').innerHTML=['已完成','已中止'].map((title,j)=>{
+   const items=all.filter(a=>!a.live&&a.passed===!j)
+   return !items.length?'':`<div class="heading"><h2>${title}</h2><small>${items.length} 项</small></div>`+items.map(a=>`<a href="${route(a)}" class="item ${s===a?'active':''}"><b>${esc(a.title)}</b><small>${date(a.id)}</small></a>`).join('')
+ }).join('')||'<div class="empty">暂无历史任务</div>'
+ $('detail').hidden=!s
+ if(!s){
+   state=null
+   $('summary').innerHTML=`<section class="empty"><h2>${live?(pending?'团队启动中':'暂无进行中的任务'):'暂无任务记录'}</h2>${pending?'正在等待项目经理接收任务':'点击右上角「新建任务」启动四个 AI 协作。'}<br>${live&&all.length?'<a href="#history">查看历史沟通 ›</a>':''}</section>`
+   return
+ }
+ state=s
+ const scope=location.hash+'|'+s.id
+ if(previous!==scope){
+  $('log').replaceChildren()
+  $('filter').value=String(ids.includes(filter)?filter:0)
+  previous=scope
+ }
+ $('summary').innerHTML=`<section class="pad"><div class="row topline"><h3>${esc(s.title)}</h3>${tag(s)}
+ <span class="push sub">${s.live?'任务计时':'任务用时'}</span><span class="timer">${s.total}</span></div>
+ <small>${date(s.id)}　·　第 ${s.cycle} 轮　·　${s.legacy?'旧版归档，时间来自交付文件':'本地任务'}</small>
+ <p class="desc">${esc(s.task?.data)}</p>
+ <div class="row">岗位进度 ${s.done} / 4 <b class="push accent">${s.done*25}%</b></div><div class="bar"><i style="width:${s.done*25}%"></i></div></section>`
+ $('round').textContent='第 '+s.cycle+' 轮'
+ $('steps').innerHTML=s.roles.map(r=>`<div class="step"><div class="row">${avatar(r.i)}<b>${names[r.i]}</b><span class="push">${badge(r.status,r.active?'go':r.ok?'ok':'')}</span></div><small style="margin-top:8px">${stages[r.i]}　${r.tm}</small></div>`).join('')
+ $('channel').textContent=live?'实时沟通':'历史沟通'
+ feed()
+}
+function render(){
+ const all=[latest,...latest.runs.slice(1).map(id=>archive.get(id))].filter(a=>a?.events.length).map(describe)
+ const s=all[0]||describe(latest)
+ const arrived=pending===s.id && !!pending
+ if(arrived)pending=''
+ let [page,id,f]=location.hash.slice(1).split('/')
+ if(!Object.hasOwn(pages,page))page='roles'
+ if(page==='live'&&!s.live&&!pending&&(arrived||(state?.live&&state.id===s.id))){
+    location.replace(route(s))
+    return
+ }
+ $('nav').innerHTML=Object.entries(pages).map(([p,name],i)=>`<a href="#${p}" class="${page===p?'active':''}">${icon(p)}${name}<b>${[4,all.filter(a=>a.passed).length,+s.live][i]}</b></a>`).join('')
+ $('title').textContent=pages[page]
+ $('roles').hidden=page!=='roles'
+ $('tasks').hidden=page==='roles'
+ $('new').disabled=latest.busy||!!pending||!online
+ if(page==='roles'){state=null;overview(s,all);return}
+ const live=page==='live'
+ const chosen=live?(s.live?s:null):all.find(a=>a.id===id&&!a.live)||all.find(a=>a.passed)||all.find(a=>!a.live)
+ taskView(chosen,live,all,+(live?id:f))
+}
+async function get(id){
+ const r=await fetch('/state?'+id,{signal:AbortSignal.timeout(5000)})
+ if(!r.ok)throw Error('读取失败')
+ return r.json()
+}
+async function poll(){
+ const n=++serial
+ try{
+  const s=await get('')
+  for(const id of s.runs.slice(1)){
+    if(!archive.has(id))archive.set(id,await get(id))
+  }
+  if(n!==serial)return
+  latest=s
+  online=true
+  $('status').className=''
+  $('status').innerHTML='<i class="dot"></i>实时连接'
+  const next=JSON.stringify(s)
+  if(key!==next){render();key=next}
+  tick()
+ }catch(e){
+  if(n!==serial)return
+  console.error(e)
+  online=false;key=''
+  $('status').className='off';$('status').textContent='连接中断';$('new').disabled=true
+ }
+}
+$('full').innerHTML=icon('full')
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+window.onhashchange=()=>{
+ if(latest)render()
+ $('detail').scrollTop=0
+ document.querySelector('main').scrollTop=0
+ window.scrollTo(0,0)
+}
+setInterval(tick,500)
+async function refresh(){await poll();setTimeout(refresh,1000)}
+refresh()
+</script></html>

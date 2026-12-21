@@ -1,0 +1,21 @@
+{
+  "errors": [],
+  "cruise": [
+    40.0,
+    52.0
+  ],
+  "gap": [
+    1.25,
+    2.0
+  ],
+  "points": [
+    40.0,
+    120.0
+  ],
+  "simulation": {
+    "seconds": 65.6,
+    "waves": 41,
+    "lives": 2,
+    "score": 6000
+  }
+}
