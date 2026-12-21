@@ -7,6 +7,22 @@
 @media(max-width:1250px){body{grid-template-columns:194px minmax(0,1fr)}aside{padding-inline:10px}td,th{padding-inline:13px}.metric{padding:15px}.metric strong{font-size:26px}.lower{grid-template-columns:1fr 1fr}.history{grid-template-columns:224px minmax(0,1fr)}}
 @media(max-width:1050px){.metrics{grid-template-columns:1fr 1fr}.lower,.detail,.history{grid-template-columns:minmax(0,1fr)}#list{max-height:225px}.opt{display:none}}
 @media(max-width:760px){body{display:block;height:auto}aside{padding:0 10px 10px;border:0}aside footer,.caption,nav svg,nav b,#now{display:none}#status{margin-left:auto}.brand{height:58px}nav{grid-template-columns:repeat(3,1fr);gap:3px}nav a{font-size:13px;padding:10px 2px;justify-content:center}main{overflow:visible}header{min-height:60px;gap:8px;padding:9px 12px}h1{font-size:16px}article{padding:12px}.metrics,.stack,.history,.lower,.detail{gap:12px}.metric svg{width:26px;height:26px;top:10px;right:10px;padding:4px}.metric strong{font-size:23px}.metric{padding:12px}.post,.heading,.pad{padding:14px}.post .row{flex-wrap:wrap;gap:5px}.face{width:31px;height:31px}.timer{font-size:21px}.wide{display:none}#new{padding:7px 10px}#status{font-size:12px}.split{font-size:12px}#count{display:none}td,th{padding:12px 9px}.person{gap:6px}td{font-size:13px}.post{gap:9px}}
+dialog{width:min(590px,95%);max-height:94dvh;overflow:auto}
+dialog label:not(.row){display:block;font-weight:600;margin:12px 0 5px}
+dialog input:not([type=checkbox]),dialog textarea,dialog select{display:block;width:100%;margin:5px 0;font:inherit;font-weight:400;padding:9px 12px;border-radius:8px;border:1px solid #cdd8e8;background:white;color:var(--text)}
+dialog input[type=checkbox]{accent-color:var(--a)}
+#people{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:12px;max-height:210px;overflow:auto}
+#people label{margin:3px 0;font-weight:400;cursor:pointer;overflow-wrap:anywhere}
+#result{margin:12px 0;color:var(--green)}
+.link{background:none;color:var(--a);border:none;padding:4px 6px}
+.link:hover{text-decoration:underline}.remove{color:#b43947}
+#editError{margin:14px 0}
+#roles .heading{flex-wrap:wrap}
+#roles td,#roles th{padding-inline:14px}
+.duties{max-width:220px;white-space:normal;overflow-wrap:anywhere}
+.model{max-width:160px;overflow:hidden;text-overflow:ellipsis}
+#stages:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:8px}
+#stages select{min-width:0}
 </style>
 <aside>
 <div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2457cf"/><path fill="#ffffff" d="M6 27l9-16h5l-9 16zm8 0 9-16h8l-3 5h-4l-6 11zm8 0 5-8h6l-5 8z"/></svg>RaceTeam</div>
@@ -27,10 +43,34 @@
 <section class="progress"><div class="heading"><h2>岗位进度</h2><small id="round" class="push"></small></div><div id="steps"></div></section>
 </div></div></div>
 </article></main>
-<dialog id="form"><h2>新建赛车关卡任务</h2><textarea rows="5" id="task" aria-label="关卡需求" maxlength="1000"></textarea><small>将调用本机 Codex，消耗模型额度。验收通过后会自动替换当前赛道，原有运行记录保留。</small><div id="err"></div><div class="row"><button class="push" id="cancel">取消</button><button class="primary" id="send">开始协作</button></div></dialog>
+<dialog id="editor">
+<h2 id="editTitle"></h2>
+<form id="profile">
+<label>岗位名称<input id="roleName" required maxlength="32" placeholder="例如　场景设计师"></label>
+<label>模型 ID<input id="model" maxlength="100" placeholder="留空使用 Codex 默认模型"></label>
+<small>岗位可用于所有项目。模型、职责和提示词的修改从下次任务开始生效。</small>
+<label>工作职责<textarea id="duty" maxlength="500" required rows="2" placeholder="负责哪些工作，需要交付什么"></textarea></label>
+<label>提示词<textarea id="promptText" maxlength="4000" rows="9" placeholder="新增岗位时留空，系统将根据名称和职责生成专业提示词"></textarea></label>
+<p class="bad" id="editError"></p>
+<div class="row"><button type="button" class="push" onclick="$('editor').close()">取消</button><button class="primary">保存岗位</button></div>
+</form></dialog>
+<dialog id="form">
+<h2>新建项目任务</h2>
+<label>交付方式<select id="mode"><option value="plan">项目方案 · 各岗位提交设计与实现建议</option><option value="race">赛车关卡 · 测试通过后更新游戏</option></select></label>
+<label>项目需求<textarea rows="4" id="task" maxlength="1000" placeholder="例如，开发一款带剧情和多人对战的 3D 塔防游戏"></textarea></label>
+<div class="row"><button id="analyze">分析并补齐岗位</button><label class="row"><input type="checkbox" id="ai">使用 AI 深度分析</label></div>
+<small>协作中发现缺口时，项目经理会自动派单，新岗位本轮参与。深度分析额外调用一次项目经理，补充其他专业岗位。</small>
+<div id="result"></div>
+<div class="row"><b id="peopleCount"></b><button id="all" class="push link">全选</button><button class="link" id="none">清空</button></div>
+<div id="people"></div>
+<div id="stages" hidden></div>
+<small id="hint"></small>
+<div id="err"></div><div class="row"><button class="push" id="cancel">关闭</button><button class="primary" id="send">开始协作</button></div></dialog>
 <script>
-const $=id=>document.getElementById(id), names=['系统','项目经理','产品经理','程序员','测试员']
-const stages=['','拆解任务与验收目标','编写产品需求','编写关卡与计分规则','审核实测与关卡']
+const $=id=>document.getElementById(id)
+function person(s,i){return s.project.roles.find(r=>r.id===i)}
+function nameOf(i){return person(state,i)?.name||'系统'}
+function color(i){return i?colors[1+(i-1)%4]:colors[0]}
 const colors=['#73859e','#537bf2','#9962dd','#13a39d','#e99831']
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const clock=t=>new Date(t*1000).toLocaleTimeString('zh-CN',{hour12:false})
@@ -38,37 +78,130 @@ const date=s=>s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+'  '+s.slice(9,11)+
 
 const badge=(s,c)=>'<span class="pill '+c+'"><i class="dot"></i>'+s+'</span>'
 function avatar(i){
- const c=colors[i]
- const mark=['M18 16h12M18 21h12','M24 13V6M21 6h6','M12 18l-4-6M36 18l4-6','M11 22H6v8h5M37 22h5v8h-5','M17 14l-3-6M31 14l3-6'][i]
+ const c=color(i)
+ const mark=['M18 16h12M18 21h12','M24 13V6M21 6h6','M12 18l-4-6M36 18l4-6','M11 22H6v8h5M37 22h5v8h-5','M17 14l-3-6M31 14l3-6'][i%5]
  return `<svg class="face" viewBox="0 0 48 48"><rect width="48" height="48" fill="${c}" opacity=".14"/><path d="${mark}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><rect x="9" y="13" width="30" height="25" rx="9" fill="${c}"/><rect x="12" y="17" width="24" height="15" rx="6" fill="#18223c"/><path d="M19 23v3M29 23v3" stroke="white" stroke-linecap="round" stroke-width="3"/><path d="M21 35h6" stroke="white" stroke-width="1.5"/></svg>`
 }
+function stageIds(s){return s.project.stages||{lead:1,implementer:3,reviewer:4}}
 function message(e){
+ const {lead,implementer,reviewer}=stageIds(state)
  const d=e.data||{}, i=e.role
- if(e.kind==='task')return ['任务发起人','项目经理',e.data]
- if(e.kind==='start')return [names[i],'','开始'+stages[i]]
- if(e.kind==='done')return ['系统','全体成员','验收通过，已更新游戏赛道。']
- if(e.kind==='error')return [names[i],'任务中止',e.data]
- if(e.kind==='retry')return ['测试反馈','程序员','第 '+e.cycle+' 轮未通过，请返修。'+[d.errors,d.issues].flat().filter(Boolean).join('；')]
- if(e.kind==='report')return ['模拟引擎','测试员',d.errors?.length?'检查未通过：'+d.errors.join('；'):d.simulation?'无伤通关，用时 '+d.simulation.seconds+' 秒，共 '+d.simulation.waves+' 波车流，得分 '+d.simulation.score+'。':'关卡参数检查通过。']
- if(i===1)return [names[i],names[2],[d.tasks].flat().join(' ')]
- if(i===2)return [names[i],names[3],`《${d.title??'未提供'}》 · ${d.goal??'未提供'} 米 · ${d.lives??'未提供'} 条命\n${d.difficulty||''}`]
- if(i===3)return [names[i],names[4],`提交第 ${e.cycle} 版《${d.title??'未提供'}》，${d.waves?.length||0} 波循环。巡航 ${d.cruise??'未提供'}，间隔 ${d.gap??'未提供'}，计分 ${d.points??'未提供'}。`]
- return [names[4],'调度器',d.pass===true?'审核通过。':'审核未通过。'+[d.issues].flat().join('；')]
+ const next=state.project.roles[state.project.roles.findIndex(r=>r.id===i)+1]?.name||'调度器'
+ const first=state.project.roles[0]?.name||'调度器'
+ if(e.kind==='staff')return [nameOf(i),'岗位管理',Array.isArray(d)?'已入库 '+d.join('、'):'已加入当前项目：'+d.joined.join('、')]
+ if(e.kind==='dispatch')return [nameOf(lead),'','正在为 '+d.join('、')+' 分配任务']
+ if(e.kind==='assignment')return [nameOf(lead),nameOf(d.id),'任务：'+d.task+'\n交付物：'+d.deliverable+'\n验收标准：'+d.acceptance]
+ if(e.kind==='task')return ['任务发起人',first,e.data]
+ if(e.kind==='start')return [nameOf(i),'','开始执行：'+(state.project.assignments?.find(a=>a.id===i)?.task||person(state,i)?.duty)]
+ if(e.kind==='done')return ['系统','全体成员',e.data||'验收通过，已更新游戏赛道。']
+ if(e.kind==='error')return [nameOf(i),'任务中止',e.data]
+ if(e.kind==='retry')return [nameOf(reviewer),nameOf(implementer),'第 '+e.cycle+' 轮未通过，请返修。'+[d.errors,d.issues].flat().filter(Boolean).join('；')]
+ if(e.kind==='report')return ['模拟引擎',nameOf(reviewer),d.errors?.length?'检查未通过：'+d.errors.join('；'):d.simulation?'无伤通关，用时 '+d.simulation.seconds+' 秒，共 '+d.simulation.waves+' 波车流，得分 '+d.simulation.score+'。':'关卡参数检查通过。']
+ if(state.project.mode==='plan'||(![lead,implementer,reviewer].includes(i)&&i!==2))return [nameOf(i),next,[d.summary,d.handoff].filter(Boolean).join('\n')||'已提交专业方案']
+ if(i===lead)return [nameOf(i),next,[d.tasks].flat().join(' ')]
+ if(i===2)return [nameOf(i),next,`《${d.title??'未提供'}》 · ${d.goal??'未提供'} 米 · ${d.lives??'未提供'} 条命\n${d.difficulty||''}`]
+ if(i===implementer)return [nameOf(i),nameOf(reviewer),`提交第 ${e.cycle} 版《${d.title??'未提供'}》，${d.waves?.length||0} 波循环。巡航 ${d.cruise??'未提供'}，间隔 ${d.gap??'未提供'}，计分 ${d.points??'未提供'}。`]
+ return [nameOf(reviewer),'调度器',d.pass===true?'审核通过。':'审核未通过。'+[d.issues].flat().join('；')]
 }
 function feed(){
  const f=+$('filter').value
- const rows=state.events.map((e,k)=>({e,k,m:message(e)})).filter(({e,m})=>!f||e.role===f||m[1]===names[f]).reverse()
+ const rows=state.events.map((e,k)=>({e,k,m:message(e)})).filter(({e,m})=>!f||e.role===f||m[1]===nameOf(f)).reverse()
  $('count').textContent=rows.length+' 条'
  const open=new Set([...document.querySelectorAll('details[open]')].map(d=>d.id))
- $('log').innerHTML=rows.map(({e,k,m})=>`<div class="post">${avatar(e.role)}<div class="msg"><div class="row"><b>${m[0]}</b><small>${m[1]?'→　'+m[1]:''}</small><time class="push">${clock(e.at)}</time></div><p>${esc(m[2])}</p>${e.data&&typeof e.data==='object'?`<details id="msg${k}" ${open.has('msg'+k)?'open':''}><summary>查看交付内容</summary><pre>${esc(JSON.stringify(e.data,null,2))}</pre></details>`:''}</div></div>`).join('')||'<div class="empty">暂无记录</div>'
+ $('log').innerHTML=rows.map(({e,k,m})=>`<div class="post">${avatar(e.role)}<div class="msg"><div class="row"><b>${esc(m[0])}</b><small>${m[1]?'→　'+esc(m[1]):''}</small><time class="push">${clock(e.at)}</time></div><p>${esc(m[2])}</p>${e.data&&typeof e.data==='object'?`<details id="msg${k}" ${open.has('msg'+k)?'open':''}><summary>${['staff','dispatch'].includes(e.kind)?'查看岗位':e.kind==='assignment'?'查看派单详情':'查看交付内容'}</summary><pre>${esc(JSON.stringify(e.data,null,2))}</pre></details>`:''}</div></div>`).join('')||'<div class="empty">暂无记录</div>'
 }
 $('filter').onchange=feed
-$('new').onclick=()=>{$('task').value=state.default;$('err').textContent='';$('form').showModal()}
+let editing
+async function change(data){
+ const res=await fetch('/roles',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const result=await res.json()
+ if(!res.ok)throw Error(result.error||'操作失败')
+ await poll()
+ return result
+}
+function edit(id){
+ editing=id
+ const r=latest.staff.find(r=>r.id===id)
+ $('editTitle').textContent=r?'编辑岗位':'新增岗位'
+ $('promptText').required=!!r
+ $('roleName').value=r?.name||''
+ $('model').value=r?.model||''
+ $('duty').value=r?.duty||''
+ $('promptText').value=r?.prompt||''
+ $('editError').textContent=''
+ $('editor').showModal()
+}
+$('profile').onsubmit=async e=>{
+ e.preventDefault()
+ try{
+  await change({action:editing?'edit':'add',id:editing,name:$('roleName').value,model:$('model').value,duty:$('duty').value,prompt:$('promptText').value})
+  $('editor').close()
+ }catch(err){$('editError').textContent=err.message}
+}
+async function removeRole(id){
+ const person=latest.staff.find(r=>r.id===id)
+ if(!confirm('删除「'+person.name+'」？历史记录和在途任务保留。'))return
+ try{await change({action:'delete',id})}catch(e){alert(e.message)}
+}
+function selectedRoles(){
+ return [...$('people').querySelectorAll('input:checked')].map(el=>+el.value)
+}
+function countPeople(){
+ const ids=selectedRoles(),n=ids.length
+ $('stages').hidden=$('mode').value!=='race'
+ if(!$('stages').hidden){
+   const rows=latest.staff.filter(p=>ids.includes(p.id))
+   const old=Array.from($('stages').querySelectorAll('select'),el=>+el.value)
+   const picked=['项目经理','程序员','测试工程师'].map((name,j)=>ids.includes(old[j])?old[j]:rows.find(r=>r.name===name)?.id)
+   $('stages').innerHTML=['规划与派单','实现','验收'].map((label,j)=>{
+     if(!picked[j])picked[j]=ids.find(i=>!picked.includes(i))
+     return `<label>${label}<select>${rows.map(r=>`<option value="${r.id}" ${picked[j]===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>`
+   }).join('')
+ }
+
+ $('peopleCount').textContent='参与岗位 · 已选 '+n+' / '+$('people').children.length
+ $('hint').textContent=($('mode').value==='race'?'请为三个环节分别选择不同岗位，仅对本次项目生效。验收后更新赛道。':'生成项目方案，不生成可运行程序或美术文件。')+'预计至少调用 '+n+' 次 Codex。自动补岗和派单会额外消耗额度。'
+}
+function choose(ids){
+ $('people').innerHTML=latest.staff.map(r=>`<label title="${esc(r.duty)}"><input type="checkbox" value="${r.id}" ${ids.includes(r.id)?'checked':''}>${esc(r.name)}</label>`).join('')
+ countPeople()
+}
+function openProject(mode){
+ $('stages').replaceChildren()
+ $('mode').value=mode
+ $('task').value=mode==='race'?latest.default:''
+ $('err').textContent=$('result').textContent=''
+ choose(latest.staff.filter(p=>[1,3,4].includes(p.id)||p.name.replace(/\s/g,"").toLowerCase()==="ui设计师").map(p=>p.id))
+ $('form').showModal()
+}
+$('new').onclick=()=>openProject('plan')
+$('mode').onchange=()=>{
+ if($('task').value===latest.default||!$('task').value)$('task').value=$('mode').value==='race'?latest.default:''
+ countPeople()
+}
+$('people').onchange=countPeople
+$('all').onclick=()=>choose(latest.staff.map(r=>r.id))
+$('none').onclick=()=>choose([])
 $('cancel').onclick=()=>$('form').close()
+$('analyze').onclick=async()=>{
+ const task=$('task').value.trim()
+ if(!task){$('err').textContent='请先描述项目需求';return}
+ $('err').textContent=''
+ $('result').textContent='正在分析…'
+ const controls=[...$('form').querySelectorAll('button,input,textarea,select')]
+ controls.forEach(el=>el.disabled=true)
+ $('form').oncancel=e=>e.preventDefault()
+ try{
+  const result=await change({action:'staff',task,ai:$('ai').checked})
+  choose(result.selected)
+  $('result').textContent=result.added.length?'已新增 '+result.added.length+' 个岗位：'+result.added.join('、'):'现有岗位已覆盖需求，已勾选匹配岗位。'
+ }catch(e){$('err').textContent=e.message;$('result').textContent=''}
+ finally{controls.forEach(el=>el.disabled=false);$('form').oncancel=null}
+}
 $('send').onclick=async()=>{
  $('send').disabled=true
  try{
- const res=await fetch('/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:$('task').value})})
+ const res=await fetch('/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:$('task').value,mode:$('mode').value,selected:selectedRoles(),stages:$('mode').value==='race'?Array.from($('stages').querySelectorAll('select'),el=>+el.value):undefined})})
  const result=await res.json()
  if(!res.ok)throw Error(result.error||'提交失败')
  pending=result.id;location.hash='live';$('form').close();await poll()
@@ -83,7 +216,7 @@ const paths={
 }
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
 const pages={roles:'AI 岗位管理',history:'已完成的任务',live:'正在进行的任务'}
-const ids=[1,2,3,4], archive=new Map()
+const archive=new Map()
 let state, latest, pending='', previous='', serial=0, key='', online=false
 const elapsed=n=>[Math.floor(n/3600),Math.floor(n/60)%60,Math.floor(n)%60].map(x=>String(Math.max(0,x)).padStart(2,'0')).join(':')
 const timer=t=>`<span data-start="${t}">${elapsed(Date.now()/1000-t)}</span>`
@@ -92,23 +225,29 @@ function tick(){
  if(online)document.querySelectorAll('[data-start]').forEach(el=>el.textContent=elapsed(Date.now()/1000-el.dataset.start))
 }
 function describe(s){
+ const {lead,implementer,reviewer}=stageIds(s)
  const ev=s.events,last=ev.at(-1)||{},cycle=last.cycle||1
- const output=i=>ev.findLast(e=>e.kind==='output'&&e.role===i)
+ const output=i=>ev.findLast(e=>(e.kind==='output'||e.kind==='assignment')&&e.role===i)
  const passed=last.kind==='done'||(s.legacy&&output(4)?.data.pass===true&&!ev.findLast(e=>e.kind==='report')?.data.errors?.length)
  const live=!!ev.length&&!s.legacy&&!passed&&last.kind!=='error'
- const title=output(3)?.data.title||output(2)?.data.title||'赛车关卡开发'
+ const title=s.project.mode==='plan'?String(ev[0]?.data||'项目方案').slice(0,32):output(implementer)?.data.title||output(2)?.data.title||output(lead)?.data.prd?.title||'赛车关卡开发'
  const task=ev.find(e=>e.kind==='task')
  const total=task?(live?timer(task.at):elapsed(last.at-task.at)):'未记录'
- const roles=ids.map(i=>{
-   const start=ev.findLast(e=>e.role===i&&e.kind==='start'), end=output(i)
-   const active=live&&last.kind==='start'&&last.role===i
-   const waiting=i>=3&&(last.kind==='retry'||(end?.cycle||0)<cycle)
-   const ok=!!end&&!waiting&&!active&&(i!==4||passed)
-   const status=active?(cycle>1&&i===3?'返修中':'工作中'):ok?'已完成':live?'等待中':'已停止'
-   const spent=ev.filter(e=>e.role===i&&e.kind==='output').reduce((sum,e)=>{
-     const begin=ev.find(x=>x.role===i&&x.cycle===e.cycle&&x.kind==='start')
-     return sum+(begin?Math.max(0,e.at-begin.at):0)
-   },0)
+ const roles=s.project.roles.map(({id:i})=>{
+   const start=ev.findLast(e=>e.role===i&&['start','dispatch'].includes(e.kind)), end=output(i)
+   const active=live&&['start','dispatch'].includes(last.kind)&&last.role===i
+   const waiting=s.project.mode==='race'&&[implementer,reviewer].includes(i)&&(last.kind==='retry'||(end?.cycle||0)<cycle)
+   const ok=!!end&&(i!==lead||s.project.managerOnly||ev.some(e=>e.role===lead&&e.kind==='output'))&&!waiting&&!active&&(s.project.mode==='plan'||i!==reviewer||passed)
+   const status=active?(last.kind==='dispatch'?'派单中':cycle>1&&i===implementer?'返修中':'工作中'):ok?'已完成':live?'等待中':'已停止'
+   let began=null, spent=0
+   for(const e of ev){
+     if(e.role!==i)continue
+     if(['dispatch','start'].includes(e.kind))began=e.at
+     if(began!==null&&['assignment','output'].includes(e.kind)){
+       spent+=Math.max(0,e.at-began)
+       began=null
+     }
+   }
    return {i,active,ok,status,start,end,spent,tm:active?timer(start.at):start&&end&&!waiting?elapsed(spent):'—'}
  })
  return {...s,last,cycle,passed,live,title,task,total,roles,done:roles.filter(x=>x.ok).length}
@@ -117,32 +256,34 @@ const route=s=>s.live?'#live':'#history/'+s.id
 const tag=s=>s.live?badge('进行中','go'):s.passed?badge('已完成','ok'):badge('已中止','bad')
 const metric=(k,label,value,color)=>`<div class="metric"><span style="color:${color}">${icon(k)}</span><small>${label}</small><strong style="color:${color}">${value}</strong></div>`
 function overview(s,all){
- const working=s.roles.filter(r=>r.active).length
+ const working=s.roles.filter(r=>r.active&&latest.staff.some(p=>p.id===r.i)).length
  const latestCompleted=all.find(a=>a.passed)
  const reference=s.live?s:latestCompleted||s
  const total=reference.roles.reduce((a,r)=>a+r.spent,0)
- const rows=s.roles.map(r=>{
-   const {i,active}=r
-   const recent=all.find(a=>a.roles[i-1].end)
-   const when=recent?.roles[i-1].end.at
-   const link=s.live?s:recent
-   return `<tr><td><div class="person">${avatar(i)}<div><b>${names[i]}</b><small>AI – 0${i}</small></div></div></td>
-   <td>${active?badge(r.status,'go'):s.live&&!r.ok?badge('等待中',''):badge('空闲','ok')}</td>
-   <td class="wide">${stages[i]}</td><td class="opt">${s.live?esc(s.title):'—'}</td>
+ const rows=latest.staff.map(p=>{
+   const i=p.id,r=s.roles.find(x=>x.i===i)
+   const active=s.live&&r?.active
+   const recent=all.find(a=>a.roles.some(x=>x.i===i&&x.end))
+   const when=recent?.roles.find(x=>x.i===i).end.at
+   const link=s.live&&r?s:recent
+   return `<tr><td><div class="person">${avatar(i)}<div><b>${esc(p.name)}</b><small class="model" title="${esc(p.model)}">${esc(p.model||'Codex 默认模型')}</small></div></div></td>
+   <td>${active?badge(r.status,'go'):s.live&&r&&!r.ok?badge('等待中',''):badge('空闲','ok')}</td>
+   <td class="wide duties">${esc(p.duty)}</td><td class="opt duties">${s.live&&r?esc(s.project.assignments?.find(a=>a.id===i)?.task||s.title):'—'}</td>
    <td class="mono wide">${active?r.tm:'—'}</td><td class="opt">${when?date(recent.id).slice(5,10)+'　'+clock(when):'—'}</td>
-   <td>${link?`<a href="${route(link)}/${i}">查看沟通 ›</a>`:'—'}</td></tr>`
+   <td>${link?`<a href="${route(link)}/${i}">查看沟通</a>`:'—'}</td>
+   <td><button class="link" onclick="edit(${i})">编辑</button><button class="link remove" onclick="removeRole(${i})">删除</button></td></tr>`
  }).join('')
  $('roles').innerHTML=`<div class="metrics">
- ${metric('roles','AI 岗位总数',4,'#192940')}${metric('live','工作中',working,'var(--a)')}
- ${metric('history','空闲',s.live?s.roles.filter(r=>r.ok).length:4,'var(--green)')}
+ ${metric('roles','AI 岗位总数',latest.staff.length,'#192940')}${metric('live','工作中',working,'var(--a)')}
+ ${metric('history','空闲',latest.staff.filter(p=>!s.live||!s.roles.some(r=>r.i===p.id&&!r.ok)).length,'var(--green)')}
  ${metric('time',s.live?'当前任务计时':'最近任务用时',s.total,'#a25206')}</div>
- <section><div class="heading"><h2>岗位状态</h2><small class="push">${s.live?'等待中 '+s.roles.filter(r=>!r.active&&!r.ok).length+' 个':'当前无进行中的任务'}</small></div>
- <div class="table"><table><thead><tr><th>AI 岗位</th><th>状态</th><th class="wide">岗位职责</th><th class="opt">当前任务</th><th class="wide">本轮计时</th><th class="opt">最近交付</th><th>沟通记录</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+ <section><div class="heading"><h2>岗位状态</h2><small class="push">${s.live?'等待中 '+s.roles.filter(r=>!r.active&&!r.ok).length+' 个':'当前无进行中的任务'}</small><button onclick="openProject('plan')">项目自动配岗</button><button class="primary" onclick="edit()">＋ 新增岗位</button></div>
+ <div class="table"><table><thead><tr><th>AI 岗位</th><th>状态</th><th class="wide">岗位职责</th><th class="opt">当前任务</th><th class="wide">本轮计时</th><th class="opt">最近交付</th><th>沟通记录</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></div></section>
  <div class="lower"><section><div class="heading"><h2>最近任务</h2><a class="push" href="#history">查看历史 ›</a></div>
  ${all.slice(0,4).map(a=>`<a class="item" href="${route(a)}"><div class="row"><b>${esc(a.title)}</b><span class="push">${tag(a)}</span></div><small>${date(a.id)}　·　第 ${a.cycle} 轮</small></a>`).join('')||'<div class="empty">暂无任务</div>'}</section>
  <section><div class="heading"><h2>岗位用时</h2><small class="push">${esc(reference.id?reference.title:'')}</small></div>
- <div class="pad"><small>已交付轮次累计</small><div class="segment">${reference.roles.map(r=>r.spent?`<i style="flex:${r.spent};background:${colors[r.i]}"></i>`:'').join('')}</div>
- <div class="split">${reference.roles.map(r=>`<div><i class="dot" style="color:${colors[r.i]}"></i>${names[r.i]}　<time>${r.start&&r.end?elapsed(r.spent):'—'}</time></div>`).join('')}</div>${!total?'<p class="desc">暂无用时记录</p>':''}</div></section></div>`
+ <div class="pad"><small>已交付轮次累计</small><div class="segment">${reference.roles.map(r=>r.spent?`<i style="flex:${r.spent};background:${color(r.i)}"></i>`:'').join('')}</div>
+ <div class="split">${reference.roles.map(r=>`<div><i class="dot" style="color:${color(r.i)}"></i>${esc(person(reference,r.i).name)}　<time>${r.start&&r.end?elapsed(r.spent):'—'}</time></div>`).join('')}</div>${!total?'<p class="desc">暂无用时记录</p>':''}</div></section></div>`
 }
 function taskView(s,live,all,filter){
  $('tasks').className=live?'':'history'
@@ -154,23 +295,25 @@ function taskView(s,live,all,filter){
  $('detail').hidden=!s
  if(!s){
    state=null
-   $('summary').innerHTML=`<section class="empty"><h2>${live?(pending?'团队启动中':'暂无进行中的任务'):'暂无任务记录'}</h2>${pending?'正在等待项目经理接收任务':'点击右上角「新建任务」启动四个 AI 协作。'}<br>${live&&all.length?'<a href="#history">查看历史沟通 ›</a>':''}</section>`
+   $('summary').innerHTML=`<section class="empty"><h2>${live?(pending?'团队启动中':'暂无进行中的任务'):'暂无任务记录'}</h2>${pending?'正在等待项目经理接收任务':'点击右上角「新建任务」启动 AI 团队 协作。'}<br>${live&&all.length?'<a href="#history">查看历史沟通 ›</a>':''}</section>`
    return
  }
  state=s
  const scope=location.hash+'|'+s.id
- if(previous!==scope){
-  $('log').replaceChildren()
-  $('filter').value=String(ids.includes(filter)?filter:0)
+ const wanted=previous===scope?+$('filter').value:filter
+ if(previous!==scope||$('filter').options.length!==s.roles.length+1){
+  if(previous!==scope)$('log').replaceChildren()
+  $('filter').innerHTML='<option value="0">全部岗位</option>'+s.project.roles.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')
+  $('filter').value=String(person(s,wanted)?wanted:0)
   previous=scope
  }
  $('summary').innerHTML=`<section class="pad"><div class="row topline"><h3>${esc(s.title)}</h3>${tag(s)}
  <span class="push sub">${s.live?'任务计时':'任务用时'}</span><span class="timer">${s.total}</span></div>
  <small>${date(s.id)}　·　第 ${s.cycle} 轮　·　${s.legacy?'旧版归档，时间来自交付文件':'本地任务'}</small>
  <p class="desc">${esc(s.task?.data)}</p>
- <div class="row">岗位进度 ${s.done} / 4 <b class="push accent">${s.done*25}%</b></div><div class="bar"><i style="width:${s.done*25}%"></i></div></section>`
+ <div class="row">岗位进度 ${s.done} / ${s.roles.length} <b class="push accent">${Math.round(s.done*100/s.roles.length)}%</b></div><div class="bar"><i style="width:${Math.round(s.done*100/s.roles.length)}%"></i></div></section>`
  $('round').textContent='第 '+s.cycle+' 轮'
- $('steps').innerHTML=s.roles.map(r=>`<div class="step"><div class="row">${avatar(r.i)}<b>${names[r.i]}</b><span class="push">${badge(r.status,r.active?'go':r.ok?'ok':'')}</span></div><small style="margin-top:8px">${stages[r.i]}　${r.tm}</small></div>`).join('')
+ $('steps').innerHTML=s.roles.map(r=>`<div class="step"><div class="row">${avatar(r.i)}<b>${esc(person(s,r.i).name)}</b><span class="push">${badge(r.status,r.active?'go':r.ok?'ok':'')}</span></div><small style="margin-top:8px">${esc(s.project.assignments?.find(a=>a.id===r.i)?.task||person(s,r.i).duty)}　${r.tm}</small></div>`).join('')
  $('channel').textContent=live?'实时沟通':'历史沟通'
  feed()
 }
@@ -185,7 +328,7 @@ function render(){
     location.replace(route(s))
     return
  }
- $('nav').innerHTML=Object.entries(pages).map(([p,name],i)=>`<a href="#${p}" class="${page===p?'active':''}">${icon(p)}${name}<b>${[4,all.filter(a=>a.passed).length,+s.live][i]}</b></a>`).join('')
+ $('nav').innerHTML=Object.entries(pages).map(([p,name],i)=>`<a href="#${p}" class="${page===p?'active':''}">${icon(p)}${name}<b>${[latest.staff.length,all.filter(a=>a.passed).length,+s.live][i]}</b></a>`).join('')
  $('title').textContent=pages[page]
  $('roles').hidden=page!=='roles'
  $('tasks').hidden=page==='roles'
@@ -204,6 +347,7 @@ async function poll(){
  const n=++serial
  try{
   const s=await get('')
+  if(!s.staff&&location.port==='8765'){location.replace('http://127.0.0.1:8766/'+location.hash);return}
   for(const id of s.runs.slice(1)){
     if(!archive.has(id))archive.set(id,await get(id))
   }

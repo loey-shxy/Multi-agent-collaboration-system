@@ -1,2 +1,7 @@
 __pycache__/
 runs/.build.lock
+
+roles.json
+roles.json.tmp
+runs/*/team.json
+.staff/

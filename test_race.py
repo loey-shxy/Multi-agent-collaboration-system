@@ -19,7 +19,7 @@ class Tests(unittest.TestCase):
     def test_repair(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            answers=[{}, {}, {**track,"waves":[]},{"pass":True}, track,{"pass":True}]
+            answers=[{}, {**track,"waves":[]},{"pass":True}, track,{"pass":True}]
             with patch.multiple(team,ROOT=root,OUT=root/"run"),patch.object(team,"ask",side_effect=answers):
                 team.main()
             self.assertEqual(json.loads((root/"track.json").read_text(encoding="utf8")),track)

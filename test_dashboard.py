@@ -25,11 +25,11 @@ class DashboardTests(unittest.TestCase):
             self.addCleanup(p.stop)
 
     def test_rework(self):
-        answers=[{}, {}, self.game,{"pass":False,"issues":["调整"]},self.game,{"pass":True}]
+        answers=[{}, self.game,{"pass":False,"issues":["调整"]},self.game,{"pass":True}]
         with patch.object(team,"ask",side_effect=answers):
             team.build("test",self.folder)
         events=dashboard.snapshot("")["events"]
-        self.assertEqual([e["role"] for e in events if e["kind"]=="start"],[1,2,3,4,3,4])
+        self.assertEqual([e["role"] for e in events if e["kind"]=="start"],[1,3,4,3,4])
         self.assertTrue(any(e["kind"]=="retry" for e in events))
         self.assertEqual(events[-1]["kind"],"done")
         self.assertEqual(events[-1]["cycle"],2)
@@ -63,7 +63,7 @@ class DashboardTests(unittest.TestCase):
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
         entered,release=threading.Event(),threading.Event()
-        replies=iter([{}, {}, self.game, {"pass":True}])
+        replies=iter([{}, self.game, {"pass":True}])
         def ask(*args):
             entered.set()
             release.wait(5)
