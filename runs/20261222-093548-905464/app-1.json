@@ -1,0 +1,41 @@
+{
+  "summary": "新增计时状态持久化，刷新后恢复模式、运行截止时间或暂停剩余时间。到时自动切换模式并等待手动开始，防止重复计数。保留原界面、今日次数规则、离线运行及 data-smoke 按钮。存储不可用时退化为内存运行。未实际运行测试。",
+  "edits": [
+    {
+      "old": "key='jingxin.focus.daily.v1';",
+      "new": "key='jingxin.focus.daily.v1',timerKey='jingxin.timer.v1';"
+    },
+    {
+      "old": "function syncDay(now,force=false){",
+      "new": "function saveTimer(){if(storage){try{localStorage.setItem(timerKey,JSON.stringify({mode,state,left,end}))}catch{unavailable()}}}function restoreTimer(){if(!storage)return;try{const s=JSON.parse(localStorage.getItem(timerKey)||'null');if(!s||![0,1].includes(s.mode)||!['ready','running','paused'].includes(s.state))return;if(s.state==='running'&&(!Number.isSafeInteger(s.end)||s.end<=0||s.end>Date.now()+durations[s.mode]))return;if(s.state==='paused'&&(!Number.isSafeInteger(s.left)||s.left<=0||s.left>durations[s.mode]))return;mode=s.mode;state=s.state;end=state==='running'?s.end:0;left=state==='paused'?s.left:durations[mode]}catch{unavailable()}}function syncDay(now,force=false){"
+    },
+    {
+      "old": "function record(){syncDay(Date.now(),true);count++;",
+      "new": "function record(finishedAt){syncDay(Date.now(),true);if(storage){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&saved.day===day&&saved.finishedAt===finishedAt)return}catch{unavailable()}}count++;"
+    },
+    {
+      "old": "JSON.stringify({day,count})",
+      "new": "JSON.stringify({day,count,finishedAt})"
+    },
+    {
+      "old": "if(left===0){state='done';if(mode===0&&date(end)===day)record();render()}",
+      "new": "if(left===0){const finishedAt=end,wasFocus=mode===0;mode=1-mode;state='ready';left=durations[mode];end=0;saveTimer();if(wasFocus&&date(finishedAt)===day)record(finishedAt);render()}"
+    },
+    {
+      "old": "function reset(next){tick();mode=next;state='ready';left=durations[mode];end=0;render()}",
+      "new": "function reset(next){const running=state==='running';tick();if(running&&state==='ready')return;mode=next;state='ready';left=durations[mode];end=0;saveTimer();render()}"
+    },
+    {
+      "old": "tick();if(state==='done')return;state='paused'}else{if(state==='done')left=durations[mode];end=Date.now()+left;state='running'}render()",
+      "new": "tick();if(state!=='running')return;state='paused';end=0}else{end=Date.now()+left;state='running'}saveTimer();render()"
+    },
+    {
+      "old": "if(e.key===key||e.key===null)syncDay(Date.now(),true)",
+      "new": "if(e.key===key||e.key===null)syncDay(Date.now(),true);if(e.key===timerKey&&storage){restoreTimer();tick();render()}"
+    },
+    {
+      "old": "syncDay(Date.now());render();setInterval(tick,250)",
+      "new": "syncDay(Date.now());restoreTimer();tick();render();setInterval(tick,250)"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "summary": "情侣纪念小程序，首版个人记录。",
+  "deliverables": "设置恋爱日期→查看相恋天数→增删改查纪念日、旅行、礼物。暂不做双人同步。",
+  "handoff": "设计评审后开发，测试通过后经理验收。",
+  "assignments": [
+    {
+      "id": 5,
+      "task": "界面设计",
+      "deliverable": "首页及记录原型",
+      "acceptance": "路径完整"
+    },
+    {
+      "id": 3,
+      "task": "功能开发",
+      "deliverable": "可运行小程序",
+      "acceptance": "天数准确，重启数据保留"
+    },
+    {
+      "id": 4,
+      "task": "功能测试",
+      "deliverable": "测试报告",
+      "acceptance": "覆盖跨年及三类记录增删改查"
+    }
+  ]
+}

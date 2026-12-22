@@ -1,0 +1,7 @@
+{"at": 1797928449.7781851, "kind": "task", "role": 0, "cycle": 1, "data": "把小程序中的礼物记录去掉，改为惊喜吧"}
+{"at": 1797928449.7882304, "kind": "start", "role": 3, "cycle": 1, "data": null}
+{"at": 1797928504.6475804, "kind": "output", "role": 3, "cycle": 1, "data": {"summary": "覆盖原工程中的以下文件后导入微信开发者工具。「礼物」已改为「惊喜」，原有记录自动保留。切换分类即可新增、查看、编辑或删除记录。无需登录，数据仅保存在本机，不含云同步。未实测。"}}
+{"at": 1797928504.6484873, "kind": "testing", "role": 0, "cycle": 1, "data": null}
+{"at": 1797928504.908221, "kind": "check", "role": 0, "cycle": 1, "data": {"errors": [], "passed": ["工程结构、JSON、页面和事件绑定", "JavaScript 语法", "WXML 编译", "WXSS 编译"]}}
+{"at": 1797928505.707414, "kind": "release", "role": 0, "cycle": 1, "data": {"commit": "3c304e3964c36c888b13ff9134e5ed763aad9a06", "files": ["需求.txt", "交付说明.md", "project.json", "tests.json", "project.config.json", "miniprogram/app.js", "miniprogram/app.json", "miniprogram/app.wxss", "miniprogram/utils/date.js", "miniprogram/pages/home/home.json", "miniprogram/pages/home/home.js", "miniprogram/pages/home/home.wxml", "miniprogram/pages/home/home.wxss"], "project": "朝夕"}}
+{"at": 1797928505.707923, "kind": "done", "role": 0, "cycle": 1, "data": "完整工程已检查并打包。"}

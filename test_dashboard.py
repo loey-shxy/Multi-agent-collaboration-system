@@ -69,7 +69,7 @@ class DashboardTests(unittest.TestCase):
             release.wait(5)
             return next(replies)
         def post(origin):
-            req=urllib.request.Request(url+"/build",b'{"task":"demo"}',{"Content-Type":"application/json","Origin":origin})
+            req=urllib.request.Request(url+"/build",b'{"task":"demo","mode":"race"}',{"Content-Type":"application/json","Origin":origin})
             with urllib.request.urlopen(req,timeout=3) as r:
                 return r.status
         with patch.object(team,"ask",side_effect=ask):

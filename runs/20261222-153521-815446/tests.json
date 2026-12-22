@@ -1,0 +1,9 @@
+{
+  "errors": [],
+  "passed": [
+    "工程结构、JSON、页面和事件绑定",
+    "JavaScript 语法",
+    "WXML 编译",
+    "WXSS 编译"
+  ]
+}

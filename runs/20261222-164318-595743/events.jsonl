@@ -1,0 +1,16 @@
+{"at": 1797928998.599523, "kind": "task", "role": 0, "cycle": 1, "data": "新增记录时，添加上传图片功能，好记录当时的留影，可新增多张图片，保存在云服务"}
+{"at": 1797928998.6013744, "kind": "start", "role": 1, "cycle": 1, "data": null}
+{"at": 1797929021.8455873, "kind": "output", "role": 1, "cycle": 1, "data": {"summary": "三类记录支持多图云存储，保留旧记录。", "deliverables": ["新增→选图→预览删图→上传保存→详情查看", "每条0至9张，失败可重试，云端按用户隔离。"], "handoff": "配置云环境后真机验收，未实测。", "assignments": [{"id": 5, "task": "图片交互", "deliverable": "九宫格设计", "acceptance": "满9张隐藏入口"}, {"id": 3, "task": "实现云存储", "deliverable": "原生工程及云配置", "acceptance": "重启可查看，失败不丢图"}, {"id": 4, "task": "功能回归", "deliverable": "测试报告", "acceptance": "覆盖限额、断网、权限及旧数据"}]}}
+{"at": 1797929021.8470683, "kind": "assignment", "role": 1, "cycle": 1, "data": {"id": 5, "task": "图片交互", "deliverable": "九宫格设计", "acceptance": "满9张隐藏入口"}}
+{"at": 1797929021.8474696, "kind": "assignment", "role": 1, "cycle": 1, "data": {"id": 3, "task": "实现云存储", "deliverable": "原生工程及云配置", "acceptance": "重启可查看，失败不丢图"}}
+{"at": 1797929021.8477647, "kind": "assignment", "role": 1, "cycle": 1, "data": {"id": 4, "task": "功能回归", "deliverable": "测试报告", "acceptance": "覆盖限额、断网、权限及旧数据"}}
+{"at": 1797929021.8495178, "kind": "start", "role": 5, "cycle": 1, "data": null}
+{"at": 1797929021.8501768, "kind": "start", "role": 4, "cycle": 1, "data": null}
+{"at": 1797929043.2377942, "kind": "output", "role": 5, "cycle": 1, "data": {"summary": "三类记录共用玫瑰色图片九宫格。", "deliverables": ["三列等宽方图，间距12rpx，圆角16rpx，随屏幕缩放。", "添加按钮白底#B83260，末位显示，满9张隐藏，删除后恢复。", "点击预览，右上角删除，上传中显示进度，失败可重试。", "按钮热区≥44px，添加读屏标签。"], "handoff": "程序员按剩余数量限选，测试0、8、9张及删除恢复，待真机验收。"}}
+{"at": 1797929047.7445946, "kind": "output", "role": 4, "cycle": 1, "data": {"summary": "功能回归报告，全部待测，无已确认阻塞缺陷。", "deliverables": ["三类记录选0或9图保存，详情一致；第10张被拒", "上传断网后恢复重试，图片完整且不重复", "拒绝相册权限有提示，跨用户读取被拒", "升级后旧记录完整可编辑，无图正常展示"], "handoff": "缺云端实现及真机证据，补齐后逐项回归，附截图并跟踪缺陷至关闭。"}}
+{"at": 1797929047.7525883, "kind": "start", "role": 3, "cycle": 1, "data": null}
+{"at": 1797929174.278273, "kind": "output", "role": 3, "cycle": 1, "data": {"summary": "保留原工程其余文件，覆盖以下文件后导入微信开发者工具。新增或编辑记录时可从相册选择或拍摄最多9张照片，支持预览、移除和保存重试。按本次禁止网络及云服务的约束，照片和记录仅保存在本机，未实现云同步及跨设备访问。未实测。"}}
+{"at": 1797929174.2787101, "kind": "testing", "role": 0, "cycle": 1, "data": null}
+{"at": 1797929174.5174327, "kind": "check", "role": 0, "cycle": 1, "data": {"errors": [], "passed": ["工程结构、JSON、页面和事件绑定", "JavaScript 语法", "WXML 编译", "WXSS 编译"]}}
+{"at": 1797929175.4184384, "kind": "release", "role": 0, "cycle": 1, "data": {"commit": "084f25f2d1d7e2d926af9a97b9e71dc736ec2356", "files": ["需求.txt", "交付说明.md", "project.json", "tests.json", "project.config.json", "miniprogram/app.js", "miniprogram/app.json", "miniprogram/app.wxss", "miniprogram/utils/date.js", "miniprogram/pages/home/home.json", "miniprogram/pages/home/home.js", "miniprogram/pages/home/home.wxml", "miniprogram/pages/home/home.wxss"], "project": "朝夕"}}
+{"at": 1797929175.418922, "kind": "done", "role": 0, "cycle": 1, "data": "完整工程已检查并打包。"}

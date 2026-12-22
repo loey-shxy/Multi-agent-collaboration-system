@@ -1,0 +1,29 @@
+{
+  "task": "开发一个微信小程序，主要记录情侣的纪念日，记录在一起多长时间啦，旅行记录，礼物记录等等。按原方案补交「朝夕」完整原生工程，使用单页多视图、无需登录、数据本地保存。保留三类记录的独立增删改查、确认删除、详情、标题日期备注。恋爱日期可改且不晚于今天，按第1天起算。清新玫瑰色主题，精致原创装饰，精简实现。",
+  "target": "mini",
+  "sourcePaths": [
+    "project.config.json",
+    "miniprogram/app.js",
+    "miniprogram/app.json",
+    "miniprogram/app.wxss",
+    "miniprogram/utils/date.js",
+    "miniprogram/pages/home/home.json",
+    "miniprogram/pages/home/home.js",
+    "miniprogram/pages/home/home.wxml",
+    "miniprogram/pages/home/home.wxss"
+  ],
+  "baseCommit": "",
+  "requirements": [
+    "开发一个微信小程序，主要记录情侣的纪念日，记录在一起多长时间啦，旅行记录，礼物记录等等",
+    "开发一个微信小程序，主要记录情侣的纪念日，记录在一起多长时间啦，旅行记录，礼物记录等等。按原方案补交「朝夕」完整原生工程，使用单页多视图、无需登录、数据本地保存。保留三类记录的独立增删改查、确认删除、详情、标题日期备注。恋爱日期可改且不晚于今天，按第1天起算。清新玫瑰色主题，精致原创装饰，精简实现。"
+  ],
+  "outputs": [
+    {
+      "name": "程序员",
+      "result": {
+        "summary": "将文件按目录保存后导入微信开发者工具。首次打开点击「设置恋爱日期」，即可查看在一起的天数。切换纪念日、旅行、礼物分类，点击新增记录，点击卡片查看详情、编辑或删除。数据仅保存在当前设备，无需登录。"
+      }
+    }
+  ],
+  "assignments": []
+}

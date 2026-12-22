@@ -1,0 +1,25 @@
+{
+  "summary": "中文离线专注计时器",
+  "deliverables": "单HTML浅色界面，专注25分、休息5分，可切换、开始、暂停、重置。专注结束计次，本地保存，跨日清零。",
+  "handoff": "设计→开发→测试→经理验收",
+  "assignments": [
+    {
+      "id": 5,
+      "task": "界面设计",
+      "deliverable": "布局及状态稿",
+      "acceptance": "清爽易读"
+    },
+    {
+      "id": 3,
+      "task": "计时开发",
+      "deliverable": "离线HTML",
+      "acceptance": "切换重置，暂停可续，计次准确"
+    },
+    {
+      "id": 4,
+      "task": "功能验收",
+      "deliverable": "测试用例",
+      "acceptance": "覆盖两模式、暂停续计、重置、跨日"
+    }
+  ]
+}

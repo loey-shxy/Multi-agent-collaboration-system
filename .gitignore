@@ -5,3 +5,8 @@ roles.json
 roles.json.tmp
 runs/*/team.json
 .staff/
+
+company.sqlite*
+projects/
+node_modules/
+runs/*/release.zip

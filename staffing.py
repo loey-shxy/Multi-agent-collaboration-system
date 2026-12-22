@@ -21,22 +21,30 @@ BASE = {
     5: ("UI 设计师","制定界面布局、组件规范、状态反馈和多端适配方案"),
 }
 DEFAULT_IDS=(1,3,4)
-CATALOG = [
-    ("UI 设计师","设计页面布局、组件状态、配色和适配规范","app|应用|小程序|网页|网站|游戏|手游|端游|界面|ios|android|塔防|rpg|赛车"),
-    ("交互设计师","设计用户流程、手势、导航和异常反馈","app|移动应用|小程序|交互|ios|android"),
-    ("移动端工程师","规划客户端架构、离线存储、设备适配和发布","app|移动应用|手游|安卓|ios|android"),
-    ("游戏设计师","设计核心玩法、循环、胜负条件与反馈","游戏|手游|端游|塔防|rpg|赛车|关卡"),
-    ("原画师","制定美术风格、造型轮廓、材质和色板方案","游戏|手游|端游|塔防|rpg|赛车|原画"),
-    ("场景设计师","规划环境构图、地标、动线和光照","游戏|手游|端游|塔防|rpg|赛车|场景"),
-    ("关卡设计师","规划关卡节奏、地图布局和挑战梯度","游戏|手游|端游|塔防|rpg|赛车|关卡"),
-    ("数值策划","制定成长曲线、资源产出及难度参数","塔防|rpg|数值|养成|战斗|经济系统|难度"),
-    ("角色设计师","设计角色外观、动作特征和角色差异","角色|人物|英雄|rpg"),
-    ("音效设计师","编制环境声、事件音效和混音需求","游戏|手游|端游|塔防|rpg|赛车|音效"),
-    ("剧情策划","编排世界观、剧情分支和人物对白","剧情|叙事|rpg|冒险"),
-    ("3D 建模师","定义模型结构、面数预算和贴图规格","3d|三维|建模"),
-    ("动画设计师","规划关键帧、动作衔接与动画状态","动画|动作游戏|动效"),
-    ("网络工程师","规划联机协议、延迟补偿和状态同步","联机|多人在线|实时对战"),
-]
+POLICY = """先按交付物匹配整个岗位库，优先复用本项目成员和已有的跨职能岗位。
+项目经理兼产品、策划、玩法、数值和文案；程序员兼架构、客户端、网络、数据、前后端和运维；
+UI 设计师兼交互、视觉、基础美术与动效；测试工程师负责各类验证。
+只要这些岗位能协作完成就不新增。不得按项目类型、细小工序、工具或职级拆岗。
+只有不可省略的专业成果确实无法覆盖时才提议新增。合并相近职责，按能力领域提出可跨项目复用的综合岗。
+每个新增建议必须含 name、duty、deliverable（具体必需成果）、gap（逐项说明现有能力为什么不足）。
+已有岗位能做时仅引用原名，不要虚构缺口。"""
+
+# 常规工作交给现有综合岗位。项目类型只影响推荐，不直接创建岗位。
+GENERAL = (
+    (4,r"测试|验收|质量保障|质保|自动化验证|^qa"),
+    (5,r"ui|ux|交互|界面|视觉设计|平面设计|图标|排版|动效|原型|美工"),
+    (3,r"开发|程序|软件工程师|数据工程|数据库|全栈|系统集成|移动应用|ios|android|安卓|架构|运维|网络|客户端|移动端|算法|数据库|服务端|技术美术|引擎|脚本|编程|部署|技术支持"),
+    (1,r"策划|产品|项目管理|游戏设计|游戏规则|玩法|关卡|数值|剧情|文案|战斗设计|节奏顾问|用户研究"),
+)
+# 只有明确的专业缺口才使用下列跨职能模板。
+DOMAINS = (
+    ("综合美术设计师","统筹概念原画、角色与场景、三维建模、材质灯光、动画及特效，制定资产制作与验收规范",
+     r"美术|原画|概念设计|模型师|插画|场景设计|角色设计|建模|材质|绑定师|动画|特效|灯光|三维|3d美"),
+    ("音频制作师","统筹配乐、作曲、音效、录音、混音与音频资产交付，定义播放事件和验收规范",
+     r"音频|音效|音乐|配乐|混音|录音|作曲|声音设计|拟音"),
+    ("内容与本地化专员","负责多语言翻译、术语管理、文化适配、内容校对和本地化验收",
+     r"翻译|本地化|译员|译审|多语言校对"),
+)
 ALIASES={"软件架构师":"架构师","系统架构师":"架构师","前端开发工程师":"前端工程师","后端开发工程师":"后端工程师","运维":"运维工程师","qa工程师":"测试员","软件测试工程师":"测试员","界面设计师":"ui设计师","ui设计":"ui设计师","游戏策划":"游戏设计师","游戏原画师":"原画师","场景美术师":"场景设计师","游戏场景设计师":"场景设计师","关卡策划":"关卡设计师","测试工程师":"测试员"}
 
 def key(name):
@@ -107,13 +115,65 @@ def validate(obj):
         raise ValueError("请输入有效的 Codex 模型 ID，或留空使用默认模型")
     return out
 
-def suggest(task):
-    text=unicodedata.normalize("NFKC",task).casefold()
-    if re.search("塔防|手游|端游|rpg|赛车|roguelike|平台跳跃|消消乐|策略战棋|横版闯关",text):
-        text+=" 游戏"
-    if re.search("手机应用|移动应用|安卓|android|ios|客户端应用",text):
-        text+=" app"
-    return [profile(name,duty) for name,duty,pattern in CATALOG if re.search(pattern,text) or key(name) in key(text)]
+def suggest(task,rows):
+    """仅从已有人员中匹配。未明确要求的专业生产工作留给项目评估。"""
+    text=key(task)
+    core=set(DEFAULT_IDS)
+    if re.search("3d|app|应用|小程序|网页|网站|游戏|手游|端游|界面|ios|android|塔防|rpg|赛车|交互|设计|视觉|仪表盘|后台|动画|原画|建模",text):
+        core.update(r["id"] for r in rows if key(r["name"])=="ui设计师" or r["id"]==5)
+    picks=[r for r in rows if r["id"] in core or key(r["name"]) in text]
+    for name,_,pattern in DOMAINS:
+        needs=set(re.findall(pattern,text))
+        if not needs or any(all(n in key(r["name"]+r["duty"]) for n in needs) for r in picks):
+            continue
+        options=[r for r in rows if r not in picks and
+                 (r["name"]==name or all(n in key(r["name"]+r["duty"]) for n in needs))]
+        if options:
+            picks.append(options[0])
+    return picks
+
+
+def candidates(items,rows):
+    """先复用同名、同职责和综合岗位，再按未覆盖领域合并建议。"""
+    if not isinstance(items,list):
+        return []
+    found={}
+    for item in items[:8]:
+        if not isinstance(item,dict):
+            continue
+        try:
+            fields=validate(dict(name=item.get("name"),duty=item.get("duty"),prompt="待生成"))
+        except ValueError:
+            continue
+        name,duty=fields["name"],fields["duty"]
+        label=key(name)
+        direct=owner(name) or next((i for i,pat in GENERAL if re.search(pat,label)),None)
+        domain=next((d for d in DOMAINS if re.search(d[2],label)),None)
+        if domain and not direct:
+            # 优先选择有明确领域能力的综合岗，保留已有的专岗作为备选。
+            existing=next((r for r in rows if key(r["name"])==key(domain[0])),None)
+            terms=re.findall(domain[2],label)
+            existing=existing or next((r for r in rows if all(t in key(r["name"]+r["duty"]) for t in terms)),None)
+        else:
+            existing=None
+        if direct:
+            existing=next((r for r in rows if r["id"]==direct),None)
+        stem=re.sub(r"(设计师|工程师|专员|专家|顾问|师)$","",label)
+        existing=existing or next((r for r in rows if key(r["name"])==label or
+            (len(stem)>=2 and stem in key(r["duty"])) or
+            (len(key(duty))>=4 and key(duty) in key(r["duty"]))),None)
+        if existing:
+            found[key(existing["name"])]=existing
+            continue
+        if not all(isinstance(item.get(f),str) and item[f].strip() not in ("","无","无缺口","暂无","不需要","无需新增") for f in ("gap","deliverable")):
+            continue
+        if direct:
+            name,duty=BASE[direct]
+        elif domain:
+            name,duty=domain[:2]
+        found.setdefault(key(name),profile(name,duty))
+    return list(found.values())
+
 
 def update(root,action,obj,extra=()):
     with _WRITE, exclusive(root/".staff"):
@@ -154,19 +214,13 @@ def _update(root,action,obj,extra):
         existing[number]=rows[-1]
         added.append(row["name"])
         selected.append(number)
-    if action=="discover":
-        for r in extra:
-            insert(r,auto=True)
-        if not added and (root/"roles.json").exists():
-            return dict(roles=rows,added=[],selected=selected)
-    elif action=="staff":
-        for r in defaults()[:3]:
-            if r["id"] not in existing:
-                insert(r,auto=True)
-        selected.extend(i for i in DEFAULT_IDS if i in existing)
-        for r in [*suggest(obj["task"]),*extra]:
-            insert(r,auto=True)
-        selected.extend(r["id"] for r in rows if key(r["name"]) in key(obj["task"]))
+    if action in ("discover","staff"):
+        if action=="staff":
+            selected.extend(r["id"] for r in suggest(obj["task"],rows))
+        for row in candidates(list(extra),rows):
+            insert(row,auto=True)
+        if not added:
+            return dict(roles=rows,added=[],selected=list(dict.fromkeys(selected)))
     elif action=="add":
         if not obj.get("prompt","").strip() and obj.get("name") and obj.get("duty"):
             obj=dict(obj,prompt=profile(obj["name"],obj["duty"])["prompt"])
@@ -190,24 +244,12 @@ def _update(root,action,obj,extra):
     return dict(roles=rows,added=added,selected=list(dict.fromkeys(selected)))
 
 def resolve(root,task="",requests=None):
-    """返回需求中新建的岗位，以及执行期间明确请求的已有岗位。"""
-    candidates=suggest(task) if task else []
-    if isinstance(requests,list):
-        for item in requests[:8]:
-            if not isinstance(item,dict):
-                continue
-            try:
-                fields=validate(dict(name=item.get("name"),duty=item.get("duty"),prompt="待生成"))
-                candidates.append(profile(fields["name"],fields["duty"]))
-            except ValueError:
-                continue
-    if not candidates:
-        return [], []
-    result=update(root,"discover",{},candidates)
+    """运行时尊重已勾选的名单，按明确的交付缺口补充成员。"""
+    if not isinstance(requests,list) or not requests:
+        return [],[]
+    result=update(root,"discover",{},requests)
     selected=set(result["selected"])
-    rows=[r for r in result["roles"] if r["id"] in selected
-          and (not task or r["name"] in result["added"])]
-    return result["added"],rows
+    return result["added"],[r for r in result["roles"] if r["id"] in selected]
 
 def discover(root,task="",requests=None):
     return resolve(root,task,requests)[0]

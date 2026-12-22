@@ -22,7 +22,7 @@ class StaffTests(unittest.TestCase):
         self.assertIn(3,result["selected"])
         self.assertNotIn("后端工程师",result["added"])
         task={"task":"3D 塔防游戏"}
-        self.assertTrue({"游戏设计师","原画师","场景设计师","3D 建模师"}.issubset(staffing.update(self.root,"staff",task)["added"]))
+        self.assertEqual(set(staffing.update(self.root,"staff",task)["selected"]),{1,3,4,5})
         self.assertEqual(staffing.update(self.root,"staff",task)["added"],[])
 
     def test_model(self):
@@ -54,7 +54,7 @@ class StaffTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             team.roster("race")
         staffing.update(self.root,"staff",{"task":"赛车"})
-        self.assertEqual(team.roster("race")[0]["id"],1)
+        self.assertNotIn(1,[r["id"] for r in staffing.load(self.root)["roles"]])
 
     def test_auto_register(self):
         from journal import history
@@ -67,7 +67,7 @@ class StaffTests(unittest.TestCase):
         with patch.object(team,"ask",side_effect=work) as ask:
             team.build("塔防游戏",self.folder,"plan",team.roster("plan",[1]))
         events=history(self.folder)
-        self.assertIn("战斗策划",[x for e in events if e["kind"]=="staff" for x in e["data"]["added"]])
+        self.assertEqual([x for e in events if e["kind"]=="staff" for x in e["data"]["added"]],[])
         orders=[e["data"]["id"] for e in events if e["kind"]=="assignment"]
         self.assertIn(5,orders)
         self.assertEqual(len(orders),len(set(orders)))
@@ -75,8 +75,8 @@ class StaffTests(unittest.TestCase):
         self.assertCountEqual(started,[1]+orders)
         self.assertEqual(events[-1]["kind"],"done")
         rows=staffing.load(self.root)["roles"]
-        self.assertIn("原画师",[r["name"] for r in rows])
-        self.assertEqual([r["name"] for r in rows].count("战斗策划"),1)
+        self.assertNotIn("原画师",[r["name"] for r in rows])
+        self.assertEqual([r["name"] for r in rows].count("战斗策划"),0)
         self.assertEqual(len(rows),len({staffing.key(r["name"]) for r in rows}))
         self.assertTrue(all(len(r["prompt"])>=150 for r in rows))
         self.assertEqual(staffing.discover(self.root,"塔防游戏",extra),[])
@@ -103,14 +103,17 @@ class StaffTests(unittest.TestCase):
 
     def test_mid_project_dispatch(self):
         def work(role,instruction,data,folder,person,mode):
+            if role.startswith("review-staff"):
+                self.assertEqual(person["id"],1)
+                return {"roles":data["requests"]}
             if role.startswith("dispatch"):
                 self.assertEqual(person["id"],1)
                 self.assertIn("缺少",data["context"]["summary"])
                 return dispatch(data)
             if person["id"]==5:
-                return {"summary":"缺少配乐","missing_roles":[{"name":"配乐师","duty":"制作曲谱"}]}
-            if person["name"]=="配乐师":
-                self.assertEqual(data["assignment"]["task"],"安排配乐师")
+                return {"summary":"缺少配乐","missing_roles":[{"name":"配乐师","duty":"制作曲谱","gap":"无人能处理配器","deliverable":"分轨曲谱"}]}
+            if person["name"]=="音频制作师":
+                self.assertEqual(data["assignment"]["task"],"安排音频制作师")
                 self.assertIn("缺少配乐",str(data["context"]))
                 return {"summary":"配乐交付"}
             self.assertIn("配乐交付",str(data))
@@ -118,10 +121,11 @@ class StaffTests(unittest.TestCase):
         with patch.object(team,"ask",side_effect=work):
             team.build("定制",self.folder,"plan",team.roster("plan",[5,3]))
         snapshot=json.loads((self.folder/"team.json").read_text(encoding="utf8"))
-        self.assertEqual([p["name"] for p in snapshot["roles"]],["项目经理","UI 设计师","配乐师","程序员"])
+        self.assertEqual([p["name"] for p in snapshot["roles"]],["项目经理","UI 设计师","音频制作师","程序员"])
         self.assertEqual(snapshot["assignments"][0]["acceptance"],"检查成品")
 
     def test_late_qa(self):
+        staffing.update(self.root,"add",staffing.profile("色觉顾问","色觉模拟评估"))
         game=json.loads((Path(__file__).parent/"track.json").read_text(encoding="utf8"))
         def work(role,instruction,data,folder,person,mode):
             if role.startswith("dispatch"):
@@ -131,7 +135,7 @@ class StaffTests(unittest.TestCase):
                     self.assertIn("缩短间隔",str(data))
                 return game
             if person["id"]==4:
-                return {"pass":True,"missing_roles":[{"name":"节奏顾问","duty":"检查波次"}]}
+                return {"pass":True,"missing_roles":[{"name":"色觉顾问","duty":"色觉模拟评估"}]}
             if person["id"]>4:
                 return {"summary":"缩短间隔"}
             return {}
@@ -142,10 +146,10 @@ class StaffTests(unittest.TestCase):
         self.assertTrue((self.root/"track.json").exists())
 
     def test_invalid_dispatch(self):
-        with patch.object(team,"ask",return_value={}) as ask:
+        with patch.object(team,"ask",side_effect=[{"missing_roles":[{"name":"UI 设计师","duty":"界面"}]}, {}, {}]) as ask:
             with self.assertRaisesRegex(RuntimeError,"有效派单"):
                 team.build("动画",self.folder)
-        self.assertEqual(ask.call_count,2)
+        self.assertEqual(ask.call_count,3)
         self.assertFalse((self.root/"track.json").exists())
 
     def test_merged(self):
@@ -171,6 +175,26 @@ class StaffTests(unittest.TestCase):
         self.assertEqual(staffing.load(self.root)["roles"],rows)
         with self.assertRaises(ValueError):
             team.roster("race",[1,3,4],[3,3,4])
+
+    def test_bundle(self):
+        req=[dict(name=n,duty="设计",gap="需要交付专业模型和美术资产，现有团队只做界面",deliverable="可导入引擎的分层素材") for n in ("原画师","场景设计师","3D 建模师","动画师")]
+        self.assertEqual(staffing.resolve(self.root,requests=req)[0],["综合美术设计师"])
+        self.assertEqual(staffing.resolve(self.root,requests=req)[0],[])
+        self.assertIn(10,staffing.update(self.root,"staff",{"task":"需要动画和建模"})["selected"])
+
+    def test_review_rejects(self):
+        req=dict(name="音效设计师",duty="制作音效",gap="缺专业音频",deliverable="声音样例")
+        with patch.object(team,"ask",side_effect=[{"summary":"使用内置音效","missing_roles":[req]},{"matched":["程序员"],"roles":[]}]) as ask:
+            team.build("提示音",self.folder,"plan",team.roster("plan",[3]))
+        self.assertEqual(ask.call_args.args[4]["id"],1)
+        self.assertEqual(len(staffing.load(self.root)["roles"]),4)
+
+    def test_custom_duties(self):
+        staffing.update(self.root,"add",staffing.profile("多媒体负责人","音效制作与配乐、混音"))
+        req=[dict(name="音效师",duty="合成音效",gap="需要声音",deliverable="音频")]
+        added,roles=staffing.resolve(self.root,requests=req)
+        self.assertFalse(added)
+        self.assertEqual(roles[0]["name"],"多媒体负责人")
 
 def dispatch(data):
     return {"assignments":[dict(id=r["id"],task="安排"+r["name"],deliverable="成品",acceptance="检查成品") for r in data["recruits"]]}
