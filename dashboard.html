@@ -392,6 +392,48 @@ dialog .dialogClose svg{width:19px;height:19px}
  .notice{animation:noticeIn .18s ease-out}
  @keyframes noticeIn{from{opacity:0;transform:translateY(-7px)}}
 }
+/* Role conversations and process events */
+.conversation{position:relative;min-width:0;--axis:17px}
+.conversation .heading{gap:10px;flex-wrap:wrap}
+.conversation #filter{max-width:55%}
+#log{max-height:clamp(320px,63dvh,840px);overflow:auto;scrollbar-gutter:stable;padding:20px 20px 8px;background:#fafbfe}
+#log:focus-visible{outline-offset:-3px}
+.flow{position:relative;display:flex;gap:13px;padding-bottom:16px;align-items:flex-start}
+.flow:not(:last-child):before{content:"";position:absolute;left:calc(var(--axis) - 1px);top:16px;bottom:-15px;width:2px;background:#e1e3fb}
+.flow .face,.eventNode{position:relative;width:calc(var(--axis)*2);height:calc(var(--axis)*2);border-radius:10px;background:white;box-shadow:0 0 0 4px #fafbfe}
+.flowBody{min-width:0;flex:1;overflow-wrap:anywhere}
+.flowMeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:24px}
+.flowMeta time{font:12px "Segoe UI",sans-serif;color:var(--muted);margin-left:auto}
+.flowMeta small{font-size:12px}
+.flowMeta .toRole{color:var(--a);font-weight:550}
+.bubble{width:fit-content;max-width:100%;background:white;border:1px solid var(--line);border-radius:3px 13px 13px;padding:10px 15px;margin-top:6px;box-shadow:0 2px 4px #19223804;line-height:1.75}
+.bubble p,.eventText{white-space:pre-line}
+.bubble.request{background:#f0efff;border-color:#e0ddff}
+.bubble .handoff{margin-top:7px;padding-top:7px;border-top:1px solid var(--line);color:#52607b}
+.bubble .handoff b{color:var(--a);margin-right:9px;font-size:13px}
+.assignmentGrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin-top:6px;font-size:13px}
+.assignmentGrid span:nth-child(odd){color:var(--muted)}
+.eventNode{display:grid;place-items:center;background:#fafbfe;height:24px;color:#858ec0}
+.eventNode:empty:after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #ebedfc}
+.flow.event .flowMeta{font-size:13px;color:#65738b}
+.flow.event .eventText{font-size:13px;color:#526078;margin-top:3px}
+.flow.event.done .flowMeta,.flow.event.done .eventNode{color:var(--green)}
+.eventNode svg{width:19px;height:19px}
+.flow.issue .flowBody{background:#fff3f3;border:1px solid #ffdadb;border-radius:10px;padding:8px 12px}
+.flow.issue .eventNode,.flow.issue .flowMeta,.flow.issue .eventText{color:#ba3548}
+.flow details{min-width:0}
+.flow summary{width:fit-content;font-size:12px;margin:4px 0 0}
+.flow pre{font-size:12px;max-height:260px;overflow:auto;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+#jumpLatest{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--a);border:0;color:white;font-size:13px;border-radius:22px;box-shadow:0 4px 12px #4838ce33;white-space:nowrap}
+@media(max-width:768px){
+ .conversation{--axis:13px}
+ #log{padding:14px 10px 8px}
+ .flow{gap:9px}
+ .bubble{padding:9px 11px}
+ .flowMeta{gap:4px 7px;font-size:13px}
+ .conversation .heading{padding:10px 12px}
+ .assignmentGrid{gap:4px 8px}
+}
 </style>
 <div id="shade" onclick="toggleNav()" hidden></div>
 <aside id="sidebar">
@@ -411,7 +453,7 @@ dialog .dialogClose svg{width:19px;height:19px}
 <div class="stack">
 <div id="summary"></div>
 <div id="detail" class="detail">
-<section><div class="heading"><h2 id="channel"></h2><small id="count"></small><select id="filter" class="push" aria-label="筛选沟通记录"><option value="0">全部岗位</option><option value="1">项目经理</option><option value="2">产品经理</option><option value="3">程序员</option><option value="4">测试员</option></select></div><div id="log"></div></section>
+<section class="conversation"><div class="heading"><h2 id="channel"></h2><small id="count"></small><select id="filter" class="push" aria-label="筛选沟通记录"><option value="0">全部岗位</option><option value="1">项目经理</option><option value="2">产品经理</option><option value="3">程序员</option><option value="4">测试员</option></select></div><div id="log" role="log" aria-labelledby="channel" aria-live="off" tabindex="0"></div><button id="jumpLatest" aria-live="polite" hidden>跳至最新 ↓</button></section>
 <section class="progress"><div class="heading"><h2>岗位进度</h2><small id="round" class="push"></small></div><div id="steps"></div></section>
 </div></div></div>
 </article></main>
@@ -529,8 +571,8 @@ document.addEventListener('invalid',e=>{
 },true)
 function person(s,i){return s.project.roles.find(r=>r.id===i)}
 function nameOf(i){return person(state,i)?.name||'系统'}
-function color(i){return i?colors[1+(i-1)%4]:colors[0]}
-const colors=['#73859e','#537bf2','#9962dd','#13a39d','#e99831']
+function color(i){return i?colors[1+(i-1)%(colors.length-1)]:colors[0]}
+const colors=['#73859e','#537bf2','#9962dd','#13a39d','#e99831','#8953d5']
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const clock=t=>new Date(t*1000).toLocaleTimeString('zh-CN',{hour12:false})
 const date=s=>s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+'  '+s.slice(9,11)+':'+s.slice(11,13)+':'+s.slice(13,15)
@@ -559,7 +601,7 @@ function message(e){
  if(e.kind==='start')return [nameOf(i),'','开始执行：'+(state.project.assignments?.find(a=>a.id===i)?.task||person(state,i)?.duty)]
  if(e.kind==='done')return ['系统','全体成员',e.data||'验收通过，已更新游戏赛道。']
  if(e.kind==='error')return [nameOf(i),'任务中止',e.data]
- if(e.kind==='retry')return [nameOf(reviewer),nameOf(implementer),'第 '+e.cycle+' 轮未通过，请返修。'+[d.errors,d.issues].flat().filter(Boolean).join('；')]
+ if(e.kind==='retry')return [reviewer?nameOf(reviewer):'自动测试',nameOf(implementer||e.role),'第 '+e.cycle+' 轮未通过，请返修。'+[d.errors,d.issues].flat().filter(Boolean).join('；')]
  if(e.kind==='report')return ['模拟引擎',nameOf(reviewer),d.errors?.length?'检查未通过：'+d.errors.join('；'):d.simulation?'无伤通关，用时 '+d.simulation.seconds+' 秒，共 '+d.simulation.waves+' 波车流，得分 '+d.simulation.score+'。':'关卡参数检查通过。']
  if(state.project.mode!=='race'||(![lead,implementer,reviewer].includes(i)&&i!==2))return [nameOf(i),['web','mini','code'].includes(state.project.mode)?(i===3?'自动测试':'项目组'):'项目组',[d.summary,d.handoff].filter(Boolean).join('\n')||'已提交专业方案']
  if(i===lead)return [nameOf(i),next,[d.tasks].flat().join(' ')]
@@ -567,12 +609,70 @@ function message(e){
  if(i===implementer)return [nameOf(i),nameOf(reviewer),`提交第 ${e.cycle} 版《${d.title??'未提供'}》，${d.waves?.length||0} 波循环。巡航 ${d.cruise??'未提供'}，间隔 ${d.gap??'未提供'}，计分 ${d.points??'未提供'}。`]
  return [nameOf(reviewer),'调度器',d.pass===true?'审核通过。':'审核未通过。'+[d.issues].flat().join('；')]
 }
+const flowLabels={task:'提出需求',assignment:'派单',output:'提交成果',review:'申请复核',reviewed:'复核意见',start:'开始执行',testing:'自动测试',check:'检查结果',release:'项目交付',done:'任务完成',error:'任务中止',retry:'返修',report:'模拟验证',staff:'团队调整',dispatch:'分配任务'}
+function flowItem({e,k,m}){
+ const [from,to,text]=m,d=e.data
+ const event=['start','testing','check','release','done','error','report','staff','dispatch','retry'].includes(e.kind)
+ const issue=['retry','error'].includes(e.kind)||d?.errors?.length||d?.pass===false
+ const label=flowLabels[e.kind]||'工作记录'
+ const stampText=stamp(e.at)
+ const time=`<time title="${esc(stampText)}">${clock(e.at)}</time>`
+ const receiver=to?`<span class="toRole">→ ${esc(to)}</span>`:''
+ const raw=d&&typeof d==='object'?`<details id="msg${k}"><summary>查看原始记录</summary><pre>${esc(JSON.stringify(d,null,2))}</pre></details>`:''
+ let inner,mark
+ if(event){
+  const symbol=issue?'M12 7v6m0 4v.1':e.kind==='done'?'m7 12 3 3 7-7':''
+  mark=`<span class="eventNode" aria-hidden="true">${symbol?`<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="${symbol}"/></svg>`:''}</span>`
+  const title=e.kind==='start'?from+' 开始执行':e.kind==='error'?from+' · 任务中止':e.kind==='check'&&issue?'检查未通过':e.kind==='retry'?from+' · 返修':label
+  const info=e.kind==='start'?(state.project.assignments?.find(a=>a.id===e.role)?.task||person(state,e.role)?.duty||''):e.kind==='release'?`Git ${d.commit.slice(0,10)} · ${d.files.length} 个交付文件`:text
+  inner=`<div class="flowMeta"><b>${esc(title)}</b>${e.kind==='retry'?receiver:''}${time}</div>${info?`<p class="eventText">${esc(info)}</p>`:''}${raw}`
+ }else{
+  mark=avatar(e.role)
+  let content=`<p>${esc(text)}</p>`
+  if(e.kind==='assignment'){
+   content=`<b>${esc(d.task)}</b><div class="assignmentGrid"><span>交付物</span><span>${esc(d.deliverable)}</span><span>验收标准</span><span>${esc(d.acceptance)}</span></div>`
+  }else if(e.kind==='output'&&state.project.mode!=='race'&&d?.handoff){
+   content=`${d.summary?`<p>${esc(d.summary)}</p>`:''}<p class="handoff"><b>交接</b>${esc(d.handoff)}</p>`
+  }
+  inner=`<div class="flowMeta"><b>${esc(from)}</b>${receiver}<small>${label}</small>${time}</div><div class="bubble ${e.kind==='task'?'request':''}">${content}${raw}</div>`
+ }
+ return `<div class="flow ${event?'event':'speech'} ${issue?'issue':''} ${e.kind==='done'?'done':''}" data-index="${k}">${mark}<div class="flowBody">${inner}</div></div>`
+}
+let feedKey='',unseen=0
+function atLatest(){
+ const log=$('log')
+ return log.scrollHeight-log.clientHeight-log.scrollTop<28
+}
+function updateJump(){
+ const button=$('jumpLatest')
+ if(atLatest())unseen=0
+ button.hidden=!unseen
+ button.textContent=unseen+' 条新消息 ↓'
+}
+$('log').onscroll=updateJump
+$('jumpLatest').onclick=()=>{
+ $('log').scrollTop=$('log').scrollHeight
+ updateJump()
+}
 function feed(){
- const f=+$('filter').value
- const rows=state.events.map((e,k)=>({e,k,m:message(e)})).filter(({e,m})=>!f||e.role===f||m[1]===nameOf(f)).reverse()
+ const f=+$('filter').value,log=$('log')
+ const rows=state.events.map((e,k)=>({e,k,m:message(e)})).filter(({e,m})=>!f||e.role===f||m[1]===nameOf(f))
  $('count').textContent=rows.length+' 条'
- const open=new Set([...document.querySelectorAll('details[open]')].map(d=>d.id))
- $('log').innerHTML=rows.map(({e,k,m})=>`<div class="post">${avatar(e.role)}<div class="msg"><div class="row"><b>${esc(m[0])}</b><small>${m[1]?'→　'+esc(m[1]):''}</small><time class="push">${clock(e.at)}</time></div><p>${esc(m[2])}</p>${e.data&&typeof e.data==='object'?`<details id="msg${k}" ${open.has('msg'+k)?'open':''}><summary>${['staff','dispatch'].includes(e.kind)?'查看岗位':e.kind==='assignment'?'查看派单详情':e.kind==='reviewed'?'查看复核依据':'查看交付内容'}</summary><pre>${esc(JSON.stringify(e.data,null,2))}</pre></details>`:''}</div></div>`).join('')||'<div class="empty">暂无记录</div>'
+ const key=state.id+'|'+f
+ const reset=feedKey!==key||!log.childElementCount||log.childElementCount>rows.length||log.firstElementChild?.classList.contains('empty')
+ const follow=reset?state.live:atLatest()
+ if(reset){
+  feedKey=key
+  unseen=0
+  log.replaceChildren()
+ }
+ const added=rows.slice(log.childElementCount)
+ if(!rows.length)log.innerHTML='<div class="empty">暂无记录</div>'
+ else if(added.length)log.insertAdjacentHTML('beforeend',added.map(flowItem).join(''))
+ if(follow)log.scrollTop=log.scrollHeight
+ else if(reset)log.scrollTop=0
+ else unseen+=added.length
+ updateJump()
 }
 $('filter').onchange=feed
 let editing
