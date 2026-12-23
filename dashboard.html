@@ -21,7 +21,7 @@ html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
 dialog{--inset:clamp(14px,4vw,24px);width:min(590px,95%);max-height:min(900px,calc(100dvh - 32px));padding:0;overflow:hidden}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 dialog>form{display:contents}
-dialog h2{padding:16px var(--inset);border-bottom:1px solid var(--line)}
+dialog h2{padding:16px 62px 16px var(--inset);border-bottom:1px solid var(--line)}
 .dialogBody{min-width:0;min-height:0;max-height:75dvh;overflow:auto;overscroll-behavior:contain;padding:4px var(--inset) 16px;scroll-padding-block:12px}
 .dialogBody>.row{flex-wrap:wrap}
 .dialogFooter{padding:12px var(--inset);border-top:1px solid var(--line)}
@@ -30,11 +30,11 @@ dialog h2{padding:16px var(--inset);border-bottom:1px solid var(--line)}
  dialog{max-height:calc(100dvh - 12px)}
  dialog h2,.dialogFooter{padding-block:6px}
 }
-dialog label:not(.row){display:block;font-weight:600;margin:12px 0 5px}
-dialog input:not([type=checkbox]),dialog textarea,dialog select{display:block;width:100%;margin:5px 0;font:inherit;font-weight:400;padding:9px 12px;border-radius:8px;border:1px solid #cdd8e8;background:white;color:var(--text)}
-dialog input[type=checkbox]{accent-color:var(--a)}
+dialog label:not(.row){display:block;font-weight:550;margin:14px 0 6px}
+dialog :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;margin:7px 0}
+
 #people{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:12px;max-height:210px;overflow:auto}
-#people label{margin:3px 0;font-weight:400;cursor:pointer;overflow-wrap:anywhere}
+
 #result{margin:12px 0;color:var(--green)}
 .link{background:none;color:var(--a);border:none;padding:4px 6px}
 .link:hover{text-decoration:underline}.remove{color:#b43947}
@@ -48,12 +48,12 @@ dialog input[type=checkbox]{accent-color:var(--a)}
 .command{display:flex;align-items:center;gap:10px;background:white;border:1px solid #cddbf5;border-radius:12px;padding:9px 12px;box-shadow:0 3px 12px #23476807}
 .command:focus-within{border-color:var(--a)}.command input{font:inherit;color:inherit;border:0;outline:none;min-width:0;flex:1}
 .command button{white-space:nowrap}.command svg{color:var(--a)}aside{overflow:auto}nav{gap:4px}nav a{padding:10px 13px}.caption{padding-top:4px}aside footer{padding-top:12px}
-.welcome{padding:23px 26px;background:linear-gradient(110deg,#fff 30%,#edf4ff);border-color:#ccdcf7}
-.welcome h3{font-size:26px;margin-top:10px}.welcome .actions{margin-top:18px}.actions{flex-wrap:wrap}
+
+.actions{flex-wrap:wrap}
 .download{background:#e5f3ff;color:#1649b4;display:inline-block;padding:6px 12px;border-radius:7px;font-weight:600}
 .columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 .excerpt{color:#526984;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#settingsForm input{display:block;width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:11px;margin:7px 0}
+#settingsForm input{display:block;width:100%;margin:7px 0}
 #boardSelect{max-width:100%}.metric strong{font-size:clamp(18px,2vw,30px)}.item{white-space:normal}
 @media(max-width:850px){.columns{grid-template-columns:1fr}.welcome{padding:16px}nav{display:flex;overflow-x:auto}nav a{flex:none;padding:9px}header h1{font-size:14px}}
 details.tokens{margin:10px 0;font-variant-numeric:tabular-nums}
@@ -125,16 +125,286 @@ details.tokens{margin:10px 0;font-variant-numeric:tabular-nums}
  aside>nav{display:grid;min-height:0;overflow-y:auto;overscroll-behavior:contain}
  main{min-height:0;height:100dvh;overflow:auto}
 }
+/* Shared dashboard theme */
+:root{--bg:#f6f8fc;--line:#e5e9f2;--a:#5146e5;--text:#192238;--muted:#65738b;--green:#098167;--gap:18px}
+body{font:14px/1.55 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a,button,summary{transition:background .14s,color .14s,border-color .14s}
+:focus-visible{outline:3px solid #8b82ff88;outline-offset:2px}
+.brand{height:74px;flex:none;font:720 21px "Segoe UI",Arial;letter-spacing:-.6px;gap:10px;color:var(--text)}
+aside{padding:0 14px 16px;z-index:6}
+nav{gap:3px}
+.navLabel{font-size:12px;font-weight:500;letter-spacing:.6px;color:#79869b;padding:20px 14px 8px}
+nav a{font-weight:500;min-height:43px;padding:10px 14px;color:#4d5b73}
+nav .active,.item.active{background:#eeedff;box-shadow:none;color:var(--a);font-weight:650}
+nav b{font:600 11px/20px "Segoe UI";background:#f2f4f9;color:#637089}
+nav .active b{background:#dedcff;color:var(--a)}
+aside footer{padding:16px 6px 0;display:flex;align-items:center;gap:11px}
+.profileMark,.taskGlyph{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--a);background:#edebff;font-weight:700}
+.profileMark{border-radius:50%}
+#status{font-size:12px}
+header{height:64px;min-height:64px;padding:0 26px;gap:14px;background:#fffffffa}
+header h1{font-size:16px;font-weight:650}
+.crumb{color:var(--muted)}
+.bare,#full{display:grid;place-items:center;border:none;background:transparent;color:#53617b;width:34px;height:34px;padding:0;border-radius:8px}
+.bare:hover,#full:hover{background:#efefff;color:var(--a)}
+#finder{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#f8f9fc;color:var(--muted);font-size:13px;width:235px;padding:6px 10px}
+#finder svg{width:16px}
+kbd{font:12px "Segoe UI";margin-left:auto;border:1px solid var(--line);border-radius:4px;padding:0 5px;background:white}
+#query{margin:12px 0}
+button{padding:7px 13px;border-color:#dbe0ea}
+.primary,.detailLink{color:white;background:var(--a);box-shadow:0 2px 4px #4338ca22;font-weight:550}
+.primary:hover,.detailLink:hover{background:#4338ca}
+article{padding:22px 26px 36px;max-width:1810px;margin:auto}
+#intro{display:flex;align-items:center;gap:15px;margin-bottom:15px}
+#intro h2{font-size:22px;letter-spacing:.3px}
+#today{font-size:13px;color:var(--muted)}
+.command{padding:7px 9px 7px 16px;gap:14px;border-color:#dedff9}
+.command button{font-size:13px}
+.command input::placeholder{color:#78869d}
+section,.metric,.command{border-radius:12px;box-shadow:0 2px 5px #242e5304,0 1px 2px #242e5303}
+.stack,.metrics,.lower,.history,.detail,.columns{gap:var(--gap)}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{padding:17px 20px;display:grid;align-items:center;grid-template-columns:auto 1fr;gap:2px 15px}
+.metric span{grid-row:1/3}
+.metric small{font-size:13px}
+.metric svg{display:block;position:static;width:44px;height:44px;padding:11px;background:color-mix(in srgb,var(--tone) 10%,white);border-radius:13px}
+.metric strong{font:650 clamp(21px,1.9vw,30px)/1.23 "Segoe UI",sans-serif;letter-spacing:-.5px;overflow-wrap:anywhere}
+.homeGrid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(330px,1fr);gap:var(--gap);align-items:start}
+.heading{min-height:55px;padding:12px 20px}
+.heading h2{font-size:15px}
+.heading a,.heading .link,.download,.detailLink{font-size:13px}
+.pill{border-radius:20px;padding:3px 9px;font-size:12px;background:#eef2f8;font-weight:500}
+.pill.ok{background:#e9f8f2}.pill.go{background:#eeedff}.pill.bad{background:#ffeef0}
+.dot{width:6px;height:6px}
+.focusProject{position:relative;background:linear-gradient(112deg,#fff 12%,#f7f7ff 60%,#eeecff);border-color:#e1dffd;padding:22px 24px;isolation:isolate}
+.projectArt{position:absolute;right:1%;top:0;width:38%;height:100%;z-index:-1}
+.projectArt svg{width:100%;height:100%}
+.focusText{width:61%}
+.focusText h3{font-size:24px;margin:9px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.focusText .excerpt{font-size:13px;line-height:1.6;margin:0 0 15px;min-height:40px;overflow-wrap:anywhere}
+.bar{background:#e8e9f6;height:6px}
+.bar i{background:linear-gradient(90deg,#6054ea,#8b80fa)}
+.focusProject .actions{margin-top:20px;gap:10px}
+.detailLink,.download{display:inline-flex;align-items:center;padding:7px 12px;border-radius:7px}
+.download{color:var(--a);background:#eeedff}
+.focusProject .download{border:1px solid #dcd9fa;background:#fff;padding:6px 11px}
+.download:hover{background:#e6e4ff}
+.teamRows{padding:5px 20px;max-height:280px;overflow:auto}
+.member{min-height:50px;color:inherit}
+.member b,.taskEntry b{font-weight:550}
+.member:hover{color:var(--a)}
+.member .face{height:32px;width:32px;border-radius:9px}
+.taskEntry{display:grid;grid-template-columns:auto minmax(0,1fr) auto 112px;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);color:inherit}
+.taskEntry:hover{background:#f8f9ff}
+.taskEntry:last-child{border:0}
+.taskEntry b,.taskEntry small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.taskEntry small{font-size:12px;margin-top:3px}
+.taskEntry time{text-align:right;font:12px "Segoe UI"}
+.taskGlyph.mini{color:#028b75;background:#e3f8f2}.taskGlyph.web{color:#2673dc;background:#eaf3ff}
+.logPanel .item{padding:13px 20px}
+.logPanel .face{height:25px;width:25px;border-radius:8px}
+.logPanel .item b{font-size:13px}
+.logPanel .excerpt{margin:5px 0 0 36px;font-size:13px;color:#627088}
+th{background:#f7f8fc;font-weight:550}
+td{padding-block:13px}
+.projectRow.active,.tokens summary{background:#f3f3ff}
+.projectHistory>td{background:#fafaff}
+.projectRow.active>td:first-child{box-shadow:inset 3px 0 var(--a)}
+dialog{box-shadow:0 20px 80px #17264730;border-radius:16px}
+dialog::backdrop{background:#17203b54;backdrop-filter:blur(2px)}
+@media(min-width:761px){
+ body{grid-template-columns:232px minmax(0,1fr)}
+ body.compact{grid-template-columns:72px minmax(0,1fr)}
+ .compact aside{padding-inline:10px}
+ .compact .brand span,.compact nav span,.compact nav b,.compact footer div{display:none}
+ .compact .brand,.compact nav a,.compact footer{justify-content:center;padding-inline:0}
+ .compact .navLabel{font-size:0;padding:0;margin:8px;border-bottom:1px solid var(--line)}
+}
+@media(max-width:1200px){:root{--gap:14px}.metric{padding:15px 12px;gap:4px 10px}.metric svg{width:37px;height:37px;padding:8px}.taskEntry{grid-template-columns:auto minmax(0,1fr) auto}.taskEntry time{display:none}.focusText{width:72%}.projectArt{width:30%}}
+@media(max-width:1050px){.homeGrid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.crumb{display:none}}
+@media(max-width:760px){
+ :root{--gap:12px}
+ aside{position:fixed;inset:0 auto 0 0;width:min(260px,86vw);height:100dvh;visibility:hidden;transform:translateX(-100%);transition:transform .18s}
+ .drawer aside{visibility:visible;transform:none}
+ body.drawer{overflow:hidden}
+ #shade{position:fixed;inset:0;background:#14203955;z-index:5}
+ aside nav{display:grid;overflow:auto;min-height:0}
+ aside nav a{justify-content:flex-start;padding:8px 12px}
+ aside nav svg,aside nav b{display:block}
+ aside footer{display:flex}
+ .brand{height:72px}
+ header{padding:0 12px;gap:6px;height:58px;min-height:58px}
+ #finder{width:32px;border:0;background:none;padding:6px}
+ #finder span,kbd,#inbox{display:none}
+ article{padding:15px 12px}
+ #intro h2{font-size:19px}
+ #today{font-size:12px}
+ .focusProject{padding:16px}
+ .focusText{width:100%}.focusText h3,.focusText .excerpt{width:68%}
+ .projectArt{top:0;height:64%;width:36%}
+ .focusProject .actions{gap:6px}
+ .metric{padding:14px 10px;gap:3px 8px}
+ .metric svg{width:30px;height:30px;padding:6px}
+ .metric small{font-size:12px}
+ .taskEntry,.heading{padding:12px 14px;gap:9px}
+ .command{gap:6px;padding:7px}.command svg{display:none}
+ .command input{font-size:13px}.command button{padding:7px 9px}
+ .detailLink,.download{font-size:12px;padding:6px 9px}
+}
+.loading{padding:32px;color:var(--muted);background:var(--panel);border-radius:12px}
+.columns section{background:#eff2f8;border-color:#e7ebf3;padding:0 12px 12px}
+.columns .heading{padding-inline:4px;border:0}
+.columns .heading h2{display:flex;align-items:center;gap:9px}
+.columns .heading h2:before{content:"";width:9px;height:9px;background:#8a97aa;border-radius:50%}
+.columns section:nth-child(2) h2:before{background:var(--a)}
+.columns section:last-child h2:before{background:var(--green)}
+.columns .heading .push{border-radius:6px;font-size:13px;padding:1px 9px;background:#fff}
+.columns .item{background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;box-shadow:0 2px 4px #18295504}
+.columns .item:hover{border-color:#b7b4fa}
+.columns .item:last-child{margin-bottom:0}
+#settingsForm{max-width:1000px}
+#settingsForm .split{gap:10px 20px}
+#settingsForm label{font-weight:550}
+
+#list .heading{position:sticky;top:0;background:#fff;z-index:1}
+#list .item.active{box-shadow:inset 3px 0 var(--a)}
+#log .msg summary{margin-top:8px}
+#summary h3{font-size:19px}
+#roles .metric:last-child strong{font-size:clamp(16px,1.6vw,25px);white-space:nowrap}
+@media(max-width:600px){
+ #settingsForm .split{grid-template-columns:1fr}
+ .metrics .metric strong{font-size:18px}
+ #roles .metric:last-child strong{font-size:15px}
+ .boardToolbar #boardSelect{margin:0}
+ #roles .heading small{max-width:55%}
+ .taskEntry .taskGlyph{width:30px;height:30px}
+ .taskEntry small{margin-top:2px}
+}
+#tokenCharts{font-variant-numeric:tabular-nums}
+.chartRange{display:flex;gap:2px;background:#f1f3f9;padding:3px;border-radius:9px}
+.chartRange button{padding:5px 12px;font-size:13px;background:none;border:0;color:var(--muted);border-radius:7px}
+.chartRange [aria-pressed=true]{background:white;color:var(--a);box-shadow:0 1px 4px #22365a1a;font-weight:600}
+.chartBody{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(380px,1fr)}
+.chartBody>div{min-width:0;padding:18px 22px}
+.chartBody h3{font-size:14px}
+.chartBody .row{flex-wrap:wrap;gap:7px 14px}
+.chartBody small{font-size:12px}
+.chartBody small b{margin-left:4px;color:var(--text)}
+#dailyPlot{position:relative;margin-top:12px;height:175px}
+#dailyPlot svg{width:100%;height:100%;overflow:visible}
+#dailyPlot text{font:11px "Segoe UI";fill:var(--muted)}
+.dayHit{outline:none;cursor:crosshair}
+.dayHit:is(:hover,:focus) rect{fill:#6a5af00d}
+.dayHit:is(:hover,:focus) circle{opacity:1}
+#dayTip{position:absolute;pointer-events:none;z-index:1;top:4px;background:#1f2940;color:white;padding:9px 13px;border-radius:9px;font-size:12px;line-height:1.8;box-shadow:0 4px 16px #21274426}
+.pieBox{border-left:1px solid var(--line)}
+.pieContent{display:flex;align-items:center;gap:6%;height:175px;margin-top:12px}
+.ring{position:relative;width:min(39%,165px);aspect-ratio:1;flex:none;display:grid;place-content:center;text-align:center}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring strong{font-size:clamp(15px,1.25vw,21px)}
+.ring circle[data-slice]{transition:stroke-width .15s}
+.ring circle.hl{stroke-width:21}
+.roleKey{flex:1;min-width:0;max-height:175px;overflow:auto}
+.roleKey>div{display:grid;align-items:center;grid-template-columns:9px minmax(0,1fr) auto 49px;gap:7px;font-size:13px;padding:8px 3px;border-radius:6px}
+.roleKey>div.hl{background:#f5f6ff}
+.roleKey i{height:9px;border-radius:3px}
+.roleKey span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roleKey small{text-align:right}
+#chartNote{margin:0 20px 11px;display:block;font-size:12px}
+@media(max-width:1100px){.chartBody{grid-template-columns:minmax(0,1fr)}.pieBox{border:0;border-top:1px solid var(--line)}.pieContent{max-width:550px;margin-inline:auto}}
+@media(max-width:600px){.chartBody>div{padding:14px}.chartRange button{padding:5px 9px}.pieContent{height:auto;gap:4%;flex-wrap:wrap}.roleKey{min-width:188px}.ring{width:34%}.ring strong{font-size:13px}.roleKey>div{font-size:12px;gap:4px}.chartBody .push{margin-left:0}}
+@media(max-width:370px){.pieContent{justify-content:center}.ring{width:120px}.roleKey{min-width:100%}}
+/* Form controls */
+:is(input:not([type=checkbox]):not(:where(#brief)),select,textarea){
+ box-sizing:border-box;min-width:0;max-width:100%;min-height:40px;padding:8px 12px;
+ font:inherit;font-weight:400;color:var(--text);background-color:#fff;
+ border:1px solid #d8deea;border-radius:9px;box-shadow:0 1px 2px #19223806;
+ transition:border-color .15s,box-shadow .15s,background-color .15s
+}
+input::placeholder,textarea::placeholder{color:#8a96ac;opacity:1}
+:is(input:not([type=checkbox]):not(:where(#brief)),select,textarea):not(:disabled):hover{border-color:#a6a9e8}
+:is(input:not([type=checkbox]):not(:where(#brief)),select,textarea):focus,.command:focus-within{
+ outline:none;border-color:#7067ed;box-shadow:0 0 0 3px #6156ed1c
+}
+:is(input:not([type=checkbox]):not(:where(#brief)),textarea):user-invalid{border-color:#dc5364;box-shadow:0 0 0 3px #dc536410}
+:is(input:not([type=checkbox]):not(:where(#brief)),select,textarea):disabled{cursor:not-allowed;color:#8e98ab;background-color:#f5f7fb}
+dialog .dialogBody small{line-height:1.65}
+dialog textarea{line-height:1.65;resize:vertical}
+.dialogBody>textarea,.dialogBody label>textarea{margin-bottom:12px}
+select:not([multiple]){
+ appearance:none;cursor:pointer;padding-right:36px;
+ background-image:linear-gradient(45deg,transparent 48%,#687590 50% 67%,transparent 69%),linear-gradient(135deg,transparent 48%,#687590 50% 67%,transparent 69%);
+ background-position:right 18px center,right 13px center;background-size:6px 7px;background-repeat:no-repeat
+}
+.heading select:not([multiple]){font-size:13px;min-height:34px;padding-block:5px}
+@supports (appearance:base-select){
+ select:not([multiple]),select::picker(select){appearance:base-select}
+ select:not([multiple]){display:flex;align-items:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ dialog select:not([multiple]){display:flex}
+ select::picker-icon{display:none}
+ select::picker(select){margin-block:5px;padding:5px;border-radius:11px;border:1px solid var(--line);box-shadow:0 10px 28px #19223c20;background:white;max-height:min(320px,45dvh)}
+ select option{border-radius:7px;min-height:36px;padding:8px 12px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;color:var(--text);font-weight:400}
+ select option:checked{background:#efefff;color:var(--a);font-weight:550}
+ select option:hover,select option:focus-visible{background:#f4f5ff;color:var(--a);outline:none}
+ select option::checkmark{order:1;margin-left:auto}
+}
+input[type=checkbox]{
+ appearance:none;display:inline-grid;place-content:center;flex:none;vertical-align:middle;
+ width:17px;height:17px;margin:0;border-radius:5px;border:1.5px solid #c2cbda;background:white;cursor:pointer;
+ transition:background .15s,border-color .15s
+}
+input[type=checkbox]:checked{background:var(--a);border-color:var(--a)}
+input[type=checkbox]:checked:after{content:"";width:8px;height:4px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+input[type=checkbox]:hover{border-color:var(--a)}
+input[type=checkbox]:disabled{opacity:.55;cursor:not-allowed}
+label.row:has(input[type=checkbox]){cursor:pointer;gap:8px;font-size:13px}
+#people{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
+#people label{display:flex;align-items:center;gap:9px;margin:0;padding:9px 11px;font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:9px;cursor:pointer;overflow-wrap:anywhere}
+#people label:hover{border-color:#b1aff3}
+#people label:has(:checked){background:#f5f4ff;border-color:#cecbff;color:#463dcc}
+#people label:has(:focus-visible){box-shadow:inset 0 0 0 1px var(--a)}
+#peopleCount{font-size:14px}
+#importText{padding:5px 9px 5px 5px;cursor:pointer;font-size:13px;color:var(--muted);border-style:dashed}
+#importText::file-selector-button{font:inherit;font-weight:550;background:#eeedff;color:var(--a);padding:6px 12px;margin-right:10px;border:none;border-radius:6px;cursor:pointer}
+#importText::file-selector-button:hover{background:#e1dfff}
+dialog .dialogClose{position:absolute;inset:10px 12px auto auto;width:38px;height:38px;border:0;background:transparent;color:#68758c;display:grid;place-items:center;padding:0;border-radius:9px}
+dialog .dialogClose:hover{background:#f0f2fa;color:var(--text)}
+dialog .dialogClose svg{width:19px;height:19px}
+@media(max-height:480px){dialog .dialogClose{top:1px}}
+@media(max-width:600px){#people{grid-template-columns:repeat(2,minmax(0,1fr))}#people label{padding:9px 7px;gap:6px}dialog .dialogClose{right:6px}}
+@media(forced-colors:active){input[type=checkbox],select:not([multiple]){appearance:auto;background-image:none}input[type=checkbox]:checked:after{display:none}}
+/* Confirmation and transient operation feedback */
+#confirmation{width:min(420px,94%)}
+#confirmation .dialogBody{display:flex;align-items:flex-start;gap:14px;padding:23px var(--inset)}
+#confirmation .warningIcon{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff0f1;color:#cf3447}
+#confirmText{overflow-wrap:anywhere;white-space:pre-line;line-height:1.7;align-self:center}
+#confirmYes{background:#d53446;color:white;border-color:transparent;font-weight:550}
+#confirmYes:hover{background:#b92336}
+.notices{position:fixed;inset:16px 0 auto;margin:0 auto;width:min(460px,calc(100vw - 24px));background:transparent;border:0;padding:0;overflow:visible;z-index:100;pointer-events:none}
+.notices:popover-open,.notices:not([popover]){display:flex;align-items:center;flex-direction:column;gap:9px}
+.notice{pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:100%;border:1px solid #bee8d9;background:#f1fcf7;color:#10664e;border-radius:11px;box-shadow:0 5px 20px #18233c19;padding:10px 12px 10px 15px;font-size:14px;line-height:1.6}
+.notice.failure{background:#fff5f5;border-color:#f6cacf;color:#ae273b}
+.notice span{overflow-wrap:anywhere;white-space:pre-line;max-height:22dvh;overflow:auto}
+.notice button{padding:0;border:none;color:inherit;background:transparent;width:24px;height:24px;display:grid;place-items:center;flex:none}
+.notice button:hover{background:#17203b0c}
+.notice button svg{width:16px;height:16px}
+@media(prefers-reduced-motion:no-preference){
+ .notice{animation:noticeIn .18s ease-out}
+ @keyframes noticeIn{from{opacity:0;transform:translateY(-7px)}}
+}
 </style>
-<aside>
-<div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2457cf"/><path fill="#ffffff" d="M6 27l9-16h5l-9 16zm8 0 9-16h8l-3 5h-4l-6 11zm8 0 5-8h6l-5 8z"/></svg>AI Company</div>
-<div class="caption">研发工作台</div>
-<nav id="nav"></nav>
-<footer><b>本地工作区</b><br><small>自动刷新 · 每秒一次</small></footer>
+<div id="shade" onclick="toggleNav()" hidden></div>
+<aside id="sidebar">
+<a href="#home" class="brand" aria-label="AI Company 工作台"><svg viewBox="0 0 36 36"><defs><linearGradient id="brandFill" x2="1" y2="1"><stop stop-color="#8172ff"/><stop offset="1" stop-color="#4532d9"/></linearGradient></defs><rect width="36" height="36" rx="11" fill="url(#brandFill)"/><path d="M7 15l11-6 11 6-11 6Z" fill="white"/><path d="M8 20l10 5 10-5M8 24l10 5 10-5" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" opacity=".8"/></svg><span>AI Company</span></a>
+<nav id="nav" aria-label="主导航"></nav>
+<footer><span class="profileMark">AI</span><div><b>本地工作区</b><br><small id="status">连接中</small></div></footer>
 </aside>
 <main>
-<header><h1 id="title">AI 岗位管理</h1><time id="now" class="push"></time><span id="status">连接中</span><button id="full" title="切换全屏" aria-label="切换全屏"></button><button class="primary" id="new" disabled>＋ 新建任务</button></header>
-<article><form id="command" class="command" hidden style="margin-bottom:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5l7 7-7 7M12 19h9"/></svg><input id="brief" maxlength="1000" required placeholder="向团队下达指令，描述你想开发的项目…" aria-label="项目指令"><button class="primary">配置任务 →</button></form><div id="desk" class="stack"></div>
+<header><button id="collapse" class="bare" aria-controls="sidebar" aria-label="切换导航" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button><a class="crumb" href="#home">研发中心</a><span class="crumb">/</span><h1 id="title">工作台</h1>
+<button id="finder" class="push" onclick="findTask()" aria-label="搜索项目和任务"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索项目、任务</span><kbd>Ctrl K</kbd></button>
+<time id="now" hidden></time><a class="bare" id="inbox" title="内部消息" href="#messages" aria-label="内部消息"></a><button id="full" class="bare" title="切换全屏" aria-label="切换全屏"></button><button class="primary" id="new" disabled>＋ 新建任务</button></header>
+<dialog id="quickSearch"><h2>搜索项目与任务</h2><div class="dialogBody"><input id="query" type="search" placeholder="输入项目名、需求或日期" aria-label="搜索关键词"><div id="hits"></div></div><div class="dialogFooter row"><button class="push" onclick="$('quickSearch').close()">关闭</button></div></dialog>
+<article><div id="intro" hidden><h2>工作概览</h2><span id="today"></span></div><form id="command" class="command" hidden style="margin-bottom:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5l7 7-7 7M12 19h9"/></svg><input id="brief" maxlength="1000" required placeholder="向团队下达指令，描述你想开发的项目…" aria-label="项目指令"><button class="primary">配置任务 →</button></form><div id="desk" class="stack"><div class="loading" role="status">正在读取工作区…</div></div>
 <div class="stack" id="roles"></div>
 <div id="tasks" hidden>
 <section id="list"></section>
@@ -146,7 +416,7 @@ details.tokens{margin:10px 0;font-variant-numeric:tabular-nums}
 </div></div></div>
 </article></main>
 <datalist id="projectOptions"></datalist>
-<dialog id="noteDialog"><form id="noteForm"><h2 id="noteTitle"></h2><div class="dialogBody"><label>所属项目<input list="projectOptions" id="noteProject" maxlength="60" placeholder="留空供全公司使用"></label><label>接收岗位<select id="receiver"></select></label><label id="attach">导入文本文件<input type="file" id="importText" accept=".txt,.md,.json,.csv"></label><label>内容<textarea required id="noteText" rows="7" maxlength="6000"></textarea></label><small>后续模型调用会读取匹配的近期消息和知识。请勿填写密钥或敏感数据。</small></div><div class="dialogFooter"><p role="alert" id="noteError" class="bad"></p><div class="row"><button class="push" type="button" onclick="$('noteDialog').close()">取消</button><button class="primary">提交</button></div></div></form></dialog>
+<dialog id="noteDialog"><form id="noteForm"><h2 id="noteTitle"></h2><div class="dialogBody"><label>所属项目<input list="projectOptions" id="noteProject" maxlength="60" placeholder="留空供全公司使用"></label><label>接收岗位<select id="receiver"></select></label><label id="attach">导入文本文件<input type="file" id="importText" accept=".txt,.md,.json,.csv"></label><label>内容<textarea required id="noteText" rows="7" maxlength="6000"></textarea></label><small>后续模型调用会读取匹配的近期消息和知识。请勿填写密钥或敏感数据。</small></div><div class="dialogFooter"><div class="row"><button class="push" type="button" onclick="$('noteDialog').close()">取消</button><button class="primary">提交</button></div></div></form></dialog>
 <dialog id="editor">
 <h2 id="editTitle"></h2>
 <form id="profile"><div class="dialogBody">
@@ -155,7 +425,7 @@ details.tokens{margin:10px 0;font-variant-numeric:tabular-nums}
 <small>岗位可用于所有项目。模型、职责和提示词的修改从下次任务开始生效。</small>
 <label>工作职责<textarea id="duty" maxlength="500" required rows="2" placeholder="负责哪些工作，需要交付什么"></textarea></label>
 <label>提示词<textarea id="promptText" maxlength="4000" rows="9" placeholder="新增岗位时留空，系统将根据名称和职责生成专业提示词"></textarea></label>
-</div><div class="dialogFooter"><p class="bad" role="alert" id="editError"></p>
+</div><div class="dialogFooter">
 <div class="row"><button type="button" class="push" onclick="$('editor').close()">取消</button><button class="primary">保存岗位</button></div>
 </div></form></dialog>
 <dialog id="form">
@@ -174,12 +444,89 @@ details.tokens{margin:10px 0;font-variant-numeric:tabular-nums}
 <div id="people"></div>
 
 <small id="hint"></small>
-</div><div class="dialogFooter"><div role="alert" id="err"></div><div class="row"><button class="push" id="cancel">关闭</button><button class="primary" id="send">开始协作</button></div></div></dialog>
+</div><div class="dialogFooter"><div class="row"><button class="push" id="cancel">关闭</button><button class="primary" id="send">开始协作</button></div></div></dialog>
+<dialog id="confirmation" role="alertdialog" aria-describedby="confirmText">
+<h2 id="confirmTitle">确认删除</h2>
+<div class="dialogBody"><span class="warningIcon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></span><p id="confirmText"></p></div>
+<div class="dialogFooter row"><button class="push" autofocus onclick="$('confirmation').close()">取消</button><button id="confirmYes" onclick="$('confirmation').close('delete')">确认删除</button></div>
+</dialog>
 <script>
 const $=id=>document.getElementById(id)
 for(const dialog of document.querySelectorAll('dialog')){
+ const title=dialog.querySelector('h2')
+ if(!title.id)title.id=dialog.id+'Title'
+ dialog.setAttribute('aria-labelledby',title.id)
+ const close=document.createElement('button')
+ close.type='button'
+ close.className='dialogClose'
+ close.setAttribute('aria-label','关闭弹窗')
+ close.title='关闭 (Esc)'
+ close.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>'
+ close.onclick=()=>dialog.close()
+ dialog.append(close)
  dialog.addEventListener('close',()=>{dialog.querySelector('.dialogBody').scrollTop=0})
 }
+function confirmDelete(title,text){
+ const dlg=$('confirmation')
+ if(dlg.open)return Promise.resolve(false)
+ $('confirmTitle').textContent=title
+ $('confirmText').textContent=text
+ dlg.returnValue=''
+ return new Promise(resolve=>{
+  dlg.addEventListener('close',()=>resolve(dlg.returnValue==='delete'),{once:true})
+  dlg.showModal()
+ })
+}
+function notifyUser(message,failure=false){
+ const host=document.querySelector('dialog[open]')||document.body
+ let stack=host.querySelector(':scope > .notices')
+ if(!stack){
+  stack=document.createElement('div')
+  stack.className='notices'
+  host.append(stack)
+  if(stack.showPopover){
+   stack.popover='manual'
+   stack.showPopover()
+  }
+  if(host!==document.body)host.addEventListener('close',()=>stack.remove(),{once:true})
+ }
+ const item=document.createElement('div')
+ item.className='notice'+(failure?' failure':'')
+ item.innerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="${failure?'M12 7v6m0 4v-.2':'m8 12 3 3 5-6'}"/></svg><span role="${failure?'alert':'status'}"></span><button type="button" aria-label="关闭消息"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 5 10 10M15 5 5 15"/></svg></button>`
+ const content=item.querySelector('span')
+ content.textContent=message
+ let timer
+ function dismiss(){
+  clearTimeout(timer)
+  item.remove()
+  if(!stack.childElementCount)stack.remove()
+ }
+ const resume=()=>{clearTimeout(timer);timer=setTimeout(dismiss,failure?5400:3000)}
+ item.querySelector('button').onclick=dismiss
+ item.onmouseenter=item.onfocusin=()=>clearTimeout(timer)
+ item.onmouseleave=item.onfocusout=resume
+ for(const old of stack.children)if(old.querySelector('span').textContent===message)old.remove()
+ while(stack.children.length>=3)stack.firstElementChild.remove()
+ stack.append(item)
+ resume()
+}
+function fail(error){
+ const text=error?.message||error
+ notifyUser(text==='Failed to fetch'?'无法连接后台，请检查本地服务。':text||'操作失败，请重试。',true)
+}
+let invalidField
+document.addEventListener('invalid',e=>{
+ e.preventDefault()
+ if(invalidField)return
+ invalidField=e.target
+ queueMicrotask(()=>{
+  const field=invalidField
+  invalidField=null
+  field.focus()
+  const label=field.labels?.[0]?.firstChild?.textContent?.trim()||field.getAttribute('aria-label')||'此项'
+  fail(field.validity.valueMissing?'请填写'+label:label+' · '+field.validationMessage)
+ })
+},true)
 function person(s,i){return s.project.roles.find(r=>r.id===i)}
 function nameOf(i){return person(state,i)?.name||'系统'}
 function color(i){return i?colors[1+(i-1)%4]:colors[0]}
@@ -245,7 +592,6 @@ function edit(id){
  $('model').value=r?.model||''
  $('duty').value=r?.duty||''
  $('promptText').value=r?.prompt||''
- $('editError').textContent=''
  $('editor').showModal()
 }
 $('profile').onsubmit=async e=>{
@@ -253,12 +599,13 @@ $('profile').onsubmit=async e=>{
  try{
   await change({action:editing?'edit':'add',id:editing,name:$('roleName').value,model:$('model').value,duty:$('duty').value,prompt:$('promptText').value})
   $('editor').close()
- }catch(err){$('editError').textContent=err.message}
+  notifyUser(editing?'岗位已更新':'岗位已新增')
+ }catch(err){fail(err)}
 }
 async function removeRole(id){
  const person=latest.staff.find(r=>r.id===id)
- if(!confirm('删除「'+person.name+'」？历史记录和在途任务保留。'))return
- try{await change({action:'delete',id})}catch(e){alert(e.message)}
+ if(!person||!await confirmDelete('删除岗位','确定删除「'+person.name+'」吗？历史记录和进行中的任务将保留。'))return
+ try{await change({action:'delete',id});notifyUser('岗位已删除')}catch(e){fail(e)}
 }
 function selectedRoles(){
  return [...$('people').querySelectorAll('input:checked')].map(el=>+el.value)
@@ -296,7 +643,7 @@ function openProject(isIteration=false){
  $('projectName').readOnly=false
  $('projectName').value=''
  $('task').value=''
- $('err').textContent=$('result').textContent=''
+ $('result').textContent=''
  choose(latest.staff.filter(p=>[1,3,4].includes(p.id)||p.name.replace(/\s/g,"").toLowerCase()==="ui设计师").map(p=>p.id))
  $('form').showModal()
 }
@@ -308,8 +655,7 @@ $('none').onclick=()=>{markRoles();choose([])}
 $('cancel').onclick=()=>$('form').close()
 $('analyze').onclick=async()=>{
  const task=$('task').value.trim()
- if(!task){$('err').textContent='请先描述项目需求';return}
- $('err').textContent=''
+ if(!task){$('task').focus();fail('请先描述项目需求');return}
  $('result').textContent='正在分析…'
  const controls=[...$('form').querySelectorAll('button,input,textarea,select')]
  controls.forEach(el=>el.disabled=true)
@@ -318,8 +664,9 @@ $('analyze').onclick=async()=>{
   const result=await change({action:'staff',task,economy:selectedEconomy(),ai:$('ai').checked})
   markRoles()
   choose([...new Set([...result.selected,3])])
-  $('result').textContent=result.added.length?'已新增 '+result.added.length+' 个岗位：'+result.added.join('、'):'已优先匹配现有岗位，未新增岗位。'
- }catch(e){$('err').textContent=e.message;$('result').textContent=''}
+  $('result').textContent=''
+  notifyUser(result.added.length?'匹配完成，新增 '+result.added.length+' 个岗位 · '+result.added.join('、'):'已匹配现有岗位，无需新增')
+ }catch(e){fail(e);$('result').textContent=''}
  finally{controls.forEach(el=>el.disabled=false);$('form').oncancel=null}
 }
 $('send').onclick=async()=>{
@@ -328,8 +675,8 @@ $('send').onclick=async()=>{
  const res=await fetch('/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({baseCommit,economy:selectedEconomy(),project:$('projectName').value,task:$('task').value,mode:'project',selected:selectedRoles()})})
  const result=await res.json()
  if(!res.ok)throw Error(result.error||'提交失败')
- pending=result.id;$('brief').value='';location.hash='live';$('form').close();await poll()
- }catch(e){$('err').textContent=e.message}finally{$('send').disabled=false}
+ pending=result.id;$('brief').value='';location.hash='live';$('form').close();notifyUser('任务已提交，正在启动团队');await poll()
+ }catch(e){fail(e)}finally{$('send').disabled=false}
 }
 const paths={
  roles:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 1 0 8 4 4 0 1 1 0-8M17 4q6 3 0 7M18 15q4 1 4 6',
@@ -347,6 +694,40 @@ Object.assign(paths,{
  docs:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
  cost:'M3 6h17v14H3zM3 6l14-3v3m4 4h-7v6h7z',
  settings:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z'
+})
+$('inbox').innerHTML=icon('messages')
+const mobile=matchMedia('(max-width:760px)')
+function toggleNav(){
+ if(mobile.matches){
+  $('shade').hidden=!document.body.classList.toggle('drawer')
+ }else{
+  localStorage.setItem('navCollapsed',String(document.body.classList.toggle('compact')))
+ }
+ $('collapse').setAttribute('aria-expanded',mobile.matches?document.body.classList.contains('drawer'):!document.body.classList.contains('compact'))
+}
+document.body.classList.toggle('compact',localStorage.getItem('navCollapsed')===null?innerWidth<1200:localStorage.getItem('navCollapsed')==='true')
+$('collapse').setAttribute('aria-expanded',String(!mobile.matches&&!document.body.classList.contains('compact')))
+function hideDrawer(){
+ if(mobile.matches)$('collapse').setAttribute('aria-expanded','false')
+ document.body.classList.remove('drawer')
+ $('shade').hidden=true
+}
+mobile.onchange=hideDrawer
+$('sidebar').onclick=e=>{if(e.target.closest('a'))hideDrawer()}
+function findTask(){
+ $('query').value=''
+ $('query').oninput()
+ $('quickSearch').showModal()
+ $('query').focus()
+}
+$('query').oninput=()=>{
+ const q=$('query').value.trim().toLowerCase()
+ const hits=runs.filter(a=>[a.title,a.project.project,a.task?.data,date(a.id)].join(' ').toLowerCase().includes(q))
+ $('hits').innerHTML=hits.map(a=>`<a href="${route(a)}" class="item" onclick="$('quickSearch').close()"><b>${esc(a.title)}</b><small>${date(a.id)} · ${modes[a.project.mode]}</small><p class="excerpt">${esc(a.task?.data)}</p></a>`).join('')||empty('没有匹配的项目或任务')
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')hideDrawer()
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){e.preventDefault();findTask()}
 })
 const pages={home:'工作台',roles:'AI 岗位管理',projects:'项目管理',board:'任务看板',live:'进行中',history:'已完成',messages:'内部消息',docs:'知识库',cost:'成本中心',settings:'系统设置'}
 const modes={mini:'完整项目代码 · 微信小程序',code:'完整项目代码',web:'Web 应用',plan:'历史方案 · 无源码',race:'历史赛车关卡'}
@@ -379,11 +760,13 @@ $('command').onsubmit=e=>{
 $('importText').onchange=async e=>{
  const file=e.target.files[0]
  if(!file)return
- if(file.size>24000){$('noteError').textContent='文件过大，请导入 6000 字以内的 UTF-8 文本';return}
- const body=await file.text()
- if(body.length>6000){$('noteError').textContent='最多 6000 字';return}
- $('noteText').value=body
- $('noteError').textContent=''
+ try{
+  if(file.size>24000)throw Error('文件过大，请导入 6000 字以内的 UTF-8 文本')
+  const body=await file.text()
+  if(body.length>6000)throw Error('导入内容不能超过 6000 字')
+  $('noteText').value=body
+  notifyUser('已导入文本，提交后保存')
+ }catch(error){e.target.value='';fail(error)}
 }
 function newNote(kind){
  $('attach').hidden=kind!=='doc'
@@ -393,7 +776,6 @@ function newNote(kind){
  $('noteProject').value=runs[0]?.live?runs[0].project.project||'':''
  $('receiver').innerHTML='<option value="0">全体成员</option>'+latest.staff.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')
  $('noteText').value=''
- $('noteError').textContent=''
  $('noteDialog').showModal()
 }
 async function storeData(obj){
@@ -407,13 +789,17 @@ $('noteForm').onsubmit=async e=>{
  try{
  await storeData({kind:e.target.dataset.kind,body:$('noteText').value,project:$('noteProject').value,target:+$('receiver').value})
  $('noteDialog').close()
- }catch(e){$('noteError').textContent=e.message}
+ notifyUser(e.target.dataset.kind==='doc'?'知识已保存':'团队消息已发送')
+ }catch(e){fail(e)}
 }
-async function removeDoc(id){if(confirm('删除这条知识？'))await storeData({kind:'remove',id})}
+async function removeDoc(id){
+ if(!await confirmDelete('删除知识','确定删除这条共享知识吗？删除后无法恢复。'))return
+ try{await storeData({kind:'remove',id});notifyUser('知识已删除')}catch(e){fail(e)}
+}
 async function saveSettings(e){
  e.preventDefault()
  const data=Object.fromEntries(new FormData(e.target))
- try{await storeData({...data,kind:'settings'});$('saveResult').textContent='已保存'}catch(e){$('saveResult').textContent=e.message}
+ try{await storeData({...data,kind:'settings'});notifyUser('系统设置已保存')}catch(e){fail(e)}
 }
 const settingNames={parallel:'并行岗位上限（1–8）',limit:'单次任务调用上限',daily:'每天调用上限',inputPrice:'输入单价（元 / 百万 Token）',outputPrice:'输出单价（元 / 百万 Token）'}
 function usageTotals(rows){
@@ -519,6 +905,100 @@ function projectTable(desk,all,usage){
  search.oninput=draw
  draw()
 }
+const projectArt=`<svg viewBox="0 0 300 224" fill="none">
+<defs>
+<linearGradient id="tile" x2="1" y2=".45"><stop stop-color="#cccaff"/><stop offset=".53" stop-color="#948aff"/><stop offset="1" stop-color="#6555ed"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#8873ff"/><stop offset=".49" stop-color="#6c58f0"/><stop offset="1" stop-color="#4831ce"/></linearGradient>
+<linearGradient id="glass" x2=".9" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c7c7ff"/></linearGradient>
+<pattern id="mesh" width="42" height="22" patternUnits="userSpaceOnUse"><path d="M0 11 21 0 42 11 21 22Z" stroke="#998ff4" stroke-width=".6" opacity=".26"/></pattern>
+<path id="plate" d="M81 88Q70 82 81 76L144 42Q154 37 164 42L227 76Q238 82 227 88L164 123Q154 128 144 123Z"/>
+</defs>
+<path fill="url(#mesh)" d="M0 126 157 41 300 100V190L161 224Z"/>
+<g stroke="#9287eb" stroke-dasharray="4 4"><path d="m9 149 61-33 91 49 110-59M44 81l119 63 77 41"/></g>
+<ellipse cx="156" cy="172" rx="73" ry="25" fill="#5535ec" opacity=".15" style="filter:blur(10px)"/>
+<g transform="translate(0 57)"><use href="#plate" y="10" fill="#a59bf8"/><use href="#plate" fill="url(#glass)" stroke="white" stroke-width="2"/></g>
+<g transform="translate(0 29)"><use href="#plate" y="11" fill="url(#edge)"/><use href="#plate" fill="url(#tile)" stroke="#dbdcff" stroke-width="2"/></g>
+<use href="#plate" y="10" fill="url(#edge)"/><use href="#plate" fill="url(#tile)" stroke="#fff" stroke-width="2"/>
+<g stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="m137 72-20 10 20 10m34-20 20 10-20 10m-11-26-12 32"/></g>
+<g fill="white" stroke="#9f94ff" stroke-width="2"><circle cx="44" cy="81" r="4"/><circle cx="271" cy="106" r="4"/><circle cx="240" cy="185" r="4"/></g>
+<path fill="#8276ee" d="m228 29 3 10 10 3-10 3-3 10-3-10-10-3 10-3zm-164 77 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+</svg>`
+let chartDays=7
+const chartPalette=['#5b50e8','#20b49e','#4995fb','#f6a33f','#dc699f','#9861d9','#327787']
+const plotObserver=new ResizeObserver(entries=>{
+ for(const entry of entries)if(entry.target.isConnected)entry.target.draw()
+})
+function renderCharts(){
+ const box=$('tokenCharts')
+ if(!box)return
+ const days=(latest.company.tokenHistory||[]).slice(-chartDays)
+ const roles=new Map()
+ let inputs=0,outputs=0,missing=0
+ for(const d of days){
+  missing+=d.missing
+  for(const r of d.roles){
+   inputs+=r.inputs
+   outputs+=r.outputs
+   roles.set(r.role,(roles.get(r.role)||0)+r.inputs+r.outputs)
+  }
+ }
+ const total=inputs+outputs
+ const ranked=[...roles].sort((a,b)=>b[1]-a[1])
+ const paint=i=>chartPalette[i]||`hsl(${i*137.508%360} 65% 55%)`
+ let offset=0
+ const arcs=ranked.map(([role,n],i)=>{
+  const pct=n*100/total
+  const start=offset
+  offset+=pct
+  return `<circle data-slice="${i}" cx="60" cy="60" r="48" pathLength="100" fill="none" stroke="${paint(i)}" stroke-width="17" stroke-dasharray="${pct} ${100-pct}" stroke-dashoffset="-${start}" transform="rotate(-90 60 60)"><title>${esc(role)} · ${fmt(n)} Token</title></circle>`
+ }).join('')
+ const legend=ranked.map(([role,n],i)=>`<div tabindex="0" data-slice="${i}"><i style="background:${paint(i)}"></i><span title="${esc(role)}">${esc(role)}</span><b>${fmt(n)}</b><small>${(100*n/total).toFixed(1)}%</small></div>`).join('')
+ plotObserver.disconnect()
+ box.innerHTML=`<div class="heading"><h2>Token 消耗分析</h2><div class="chartRange push" role="group" aria-label="统计周期">${[7,30].map(n=>`<button aria-pressed="${chartDays===n}" onclick="chartDays=${n};renderCharts();$('tokenCharts').querySelector('[aria-pressed=true]').focus({preventScroll:true})">近 ${n} 天</button>`).join('')}</div></div>
+ <div class="chartBody"><div><div class="row"><h3>消耗趋势</h3><small class="push">输入 <b>${fmt(inputs)}</b></small><small>输出 <b>${fmt(outputs)}</b></small></div><div id="dailyPlot"></div></div>
+ <div class="pieBox"><h3>各岗位消耗占比</h3>${total?`<div class="pieContent"><div class="ring"><svg viewBox="0 0 120 120">${arcs}</svg><small>总消耗</small><strong>${fmt(total)}</strong></div><div class="roleKey">${legend}</div></div>`:empty('该时段暂无已上报的 Token 消耗')}</div></div>
+ ${missing?`<small id="chartNote">统计已上报的输入与输出 Token，另有 ${missing} 次调用用量未上报。</small>`:''}`
+ for(const el of box.querySelectorAll('[data-slice]')){
+  const mark=on=>box.querySelectorAll(`[data-slice="${el.dataset.slice}"]`).forEach(x=>x.classList.toggle('hl',on))
+  el.onmouseenter=el.onfocus=()=>mark(true)
+  el.onmouseleave=el.onblur=()=>mark(false)
+ }
+ const plot=$('dailyPlot')
+ plot.draw=()=>drawTrend(plot,days)
+ plotObserver.observe(plot)
+}
+function drawTrend(plot,days){
+ const w=plot.clientWidth
+ if(!w||!days.length)return
+ const data=days.map(d=>({day:d.day,missing:d.missing,inputs:d.roles.reduce((s,r)=>s+r.inputs,0),outputs:d.roles.reduce((s,r)=>s+r.outputs,0)}))
+ const values=data.map(d=>d.inputs+d.outputs)
+ const max=Math.max(4,...values),unit=10**Math.floor(Math.log10(max/4))
+ const top=Math.ceil(max/4/unit)*unit*4
+ const step=(w-66)/(days.length-1),x=i=>44+i*step,y=n=>144-135*n/top
+ const label=n=>n>=1e6?n/1e6+'M':n>=1000?n/1000+'k':fmt(n)
+ const path=values.map((v,i)=>`${x(i)},${y(v)}`).join(' ')
+ const ticks=Math.min(days.length,Math.max(2,Math.floor((w-30)/53)))
+ const indices=new Set(Array.from({length:ticks},(_,i)=>Math.round((days.length-1)*i/(ticks-1))))
+ plot.innerHTML=`<svg aria-label="每日输入与输出 Token 合计" viewBox="0 0 ${w} 175">
+ <defs><linearGradient id="trendArea" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#6860ef" stop-opacity=".24"/><stop offset="1" stop-color="#6860ef" stop-opacity=".025"/></linearGradient></defs>
+ ${[0,1,2,3,4].map(i=>`<g transform="translate(0 ${y(i*top/4)})"><path d="M44 0H${w-22}" stroke="#e5e9f2" stroke-dasharray="4 4"/><text x="36" y="4" text-anchor="end">${label(i*top/4)}</text></g>`).join('')}
+ <polygon fill="url(#trendArea)" points="44,144 ${path} ${w-22},144"/>
+ <polyline points="${path}" fill="none" stroke="#5b50e8" stroke-width="2.6" stroke-linejoin="round"/>
+ ${data.map((d,i)=>`<g class="dayHit" tabindex="0" aria-label="${d.day}，输入 ${d.inputs}，输出 ${d.outputs}，未上报 ${d.missing} 次">
+ ${indices.has(i)?`<text text-anchor="middle" x="${x(i)}" y="166">${d.day.slice(5).replace('-','/')}</text>`:''}
+ <circle cx="${x(i)}" cy="${y(values[i])}" r="3.6" stroke="#5b50e8" stroke-width="2" fill="white" opacity="${days.length===7||values[i]?1:0}"/>
+ <rect x="${x(i)-(i?step/2:6)}" width="${i&&i<data.length-1?step:step/2+6}" height="153" fill="transparent"/></g>`).join('')}</svg><div id="dayTip" hidden></div>`
+ const tip=plot.querySelector('#dayTip')
+ plot.querySelectorAll('.dayHit').forEach((el,i)=>{
+  const d=data[i]
+  el.onmouseenter=el.onfocus=el.onclick=()=>{
+   tip.innerHTML=`${d.day}<br>合计　${fmt(values[i])}<br>输入　${fmt(d.inputs)}<br>输出　${fmt(d.outputs)}${d.missing?'<br>未上报　'+d.missing+' 次':''}`
+   tip.hidden=false
+   tip.style.left=Math.max(0,x(i)>w/2?x(i)-tip.offsetWidth-8:x(i)+8)+'px'
+  }
+  el.onmouseleave=el.onblur=()=>tip.hidden=true
+ })
+}
 function portal(page,s,all){
  const c=latest.company,desk=$('desk')
  if(page==='settings'&&savedPage==='settings'&&$('settingsForm'))return
@@ -526,7 +1006,7 @@ function portal(page,s,all){
  const groups=[...new Set(all.map(a=>a.project.project||a.title))]
  $('projectOptions').innerHTML=groups.map(x=>`<option value="${esc(x)}"></option>`).join('')
  const live=s.live, active=s.roles.filter(r=>r.active)
- const recent=all.map(a=>`<a class="item" href="${route(a)}"><div class="row"><b>${esc(a.title)}</b><span class="push">${tag(a)}</span></div><small>${date(a.id)}　·　${modes[a.project.mode]}　·　${a.total}</small></a>`)
+
 
  const line=({e,a})=>{
   const label=person(a,e.role)?.name||'系统'
@@ -535,21 +1015,32 @@ function portal(page,s,all){
  }
  if(page==='home'){
   const progress=s.roles.length?Math.round(s.done*100/s.roles.length):0
-  desk.innerHTML=`<section class="welcome"><div class="row"><b>${live?'当前项目':'最近项目'}</b>${s.id?tag(s):''}<small class="push">${s.id?date(s.id):''}</small></div>
-  <h3>${s.id?esc(s.title):'开始第一个项目'}</h3>
-  <p class="desc">${esc(s.task?.data||'向团队下达需求，任务进度和交付记录将在这里更新。')}</p>
-  <div class="row"><b>岗位进度　${s.done} / ${s.roles.length}</b><span class="push">${s.total}</span><b class="accent">${progress}%</b></div>
-  <div class="bar"><i style="width:${progress}%"></i></div>
-  <div class="row actions">${s.id?`<a href="${route(s)}">查看任务详情 ›</a>${download(s)}`:''}<button class="push" onclick="newNote('message')">给团队留言</button></div></section>
-  <div class="metrics">${metric('projects','项目总数',groups.length,'#192940')}${metric('roles','工作中的岗位',active.length,'var(--a)')}${metric('history','已完成任务',all.filter(a=>a.passed).length,'var(--green)')}${metric('cost','今日调用',c.today.calls,'#a25206')}</div>
-  <div class="lower"><div class="stack"><section>${head('团队状态','<a href="#roles">管理岗位 ›</a>')}${latest.staff.map(r=>`<div class="step row">${avatar(r.id)}<b>${esc(r.name)}</b><span class="push">${active.some(x=>x.i===r.id)?badge('工作中','go'):live&&s.roles.some(x=>x.i===r.id&&!x.ok)?badge('等待中',''):badge('空闲','ok')}</span></div>`).join('')}</section>
-  <section>${head('最近任务','<a href="#projects">全部项目 ›</a>')}${recent.slice(0,3).join('')||empty('暂无任务')}</section></div>
-  <section>${head('实时工作日志',badge('自动更新','ok'))}${s.events.slice(-7).reverse().map(e=>line({a:s,e})).join('')||empty('等待新任务')}</section></div>`
+  const done=all.filter(a=>a.passed).length
+  const latestRows=all.slice(0,5).map(a=>`<a class="taskEntry" href="${route(a)}"><span class="taskGlyph ${a.project.mode}">${icon(a.project.mode==='mini'?'projects':a.project.mode==='web'?'home':'board')}</span><div><b>${esc(a.title)}</b><small>${esc(a.task?.data||modes[a.project.mode])}</small></div>${tag(a)}<time>${date(a.id).replace('  ',' ').slice(5,16)}</time></a>`).join('')
+  desk.innerHTML=`<div class="metrics">
+  ${metric('projects','项目总数',groups.length,'#5650e6')}
+  ${metric('roles','工作中的岗位',active.length,'#2476dc')}
+  ${metric('history','已完成任务',done,'#079779')}
+  ${metric('cost','今日调用',fmt(c.today.calls),'#dc8214')}</div>
+  <section id="tokenCharts"></section>
+  <div class="homeGrid">
+   <div class="stack"><section class="focusProject">
+    <div class="projectArt" aria-hidden="true">${projectArt}</div>
+    <div class="focusText"><div class="row"><b>${live?'当前项目':'最近项目'}</b>${s.id?tag(s):''}</div>
+    <h3>${s.id?esc(s.title):'开始第一个项目'}</h3><p class="excerpt" title="${esc(s.task?.data)}">${esc(s.task?.data||'输入你的想法，交给 AI 团队协作开发。')}</p>
+    <div class="row"><small>岗位进度　${s.done} / ${s.roles.length}</small><b class="accent push">${progress}%</b></div>
+    <div class="bar"><i style="width:${progress}%"></i></div></div>
+    <div class="row actions">${s.id?`<a class="detailLink" href="${route(s)}">任务详情 →</a>${download(s)}<small>${live?'已运行':'用时'}　${s.total}</small>`:''}</div>
+   </section><section>${head('最近任务','<a href="#projects">全部项目 ›</a>')}${latestRows||empty('暂无历史任务')}</section></div>
+   <div class="stack"><section>${head('团队状态','<a href="#roles">管理岗位 ›</a>')}<div class="teamRows">${latest.staff.map(r=>`<a href="#roles" class="row member">${avatar(r.id)}<b>${esc(r.name)}</b><span class="push">${active.some(x=>x.i===r.id)?badge('工作中','go'):live&&s.roles.some(x=>x.i===r.id&&!x.ok)?badge('等待中',''):badge('空闲','ok')}</span></a>`).join('')}</div></section>
+   <section class="logPanel">${head('工作动态','<button class="link" onclick="newNote(\'message\')">团队留言 ›</button>')}${s.events.slice(-6).reverse().map(e=>line({a:s,e})).join('')||empty('等待新任务')}</section></div>
+  </div>`
+  renderCharts()
  }else if(page==='projects'){
   projectTable(desk,all,c.usage||[])
  }else if(page==='board'){
   const a=all.find(a=>a.id===projectFilter)||s
-  desk.innerHTML=`<div class="row"><select aria-label="看板项目" id="boardSelect">${all.map(t=>`<option value="${t.id}" ${a.id===t.id?'selected':''}>${esc(t.title)}　${date(t.id)}</option>`).join('')}</select></div>
+  desk.innerHTML=`<div class="row actions boardToolbar"><h2>任务分布</h2><select class="push" aria-label="看板项目" id="boardSelect">${all.map(t=>`<option value="${t.id}" ${a.id===t.id?'selected':''}>${esc(t.title)}　${date(t.id)}</option>`).join('')}</select></div>
   <div class="columns">${['待处理','进行中','已完成'].map((t,k)=>{
    const cards=a.roles.filter(r=>(r.ok?2:r.active?1:0)===k)
    return `<section>${head(t,cards.length)}${cards.map(r=>`<a class="item" href="${route(a)}/${r.i}"><div class="row">${avatar(r.i)}<b>${esc(person(a,r.i).name)}</b></div><p class="desc">${esc(a.project.assignments?.find(x=>x.id===r.i)?.task||person(a,r.i).duty)}</p><small>${r.status}　${r.tm}</small></a>`).join('')||empty('暂无任务')}</section>`
@@ -557,6 +1048,7 @@ function portal(page,s,all){
   $('boardSelect').onchange=e=>{projectFilter=e.target.value;render()}
  }else if(page==='messages'||page==='docs'){
   const docs=page==='docs'
+  const recent=all.map(a=>`<a class="item" href="${route(a)}"><div class="row"><b>${esc(a.title)}</b><span class="push">${tag(a)}</span></div><small>${date(a.id)}　·　${modes[a.project.mode]}　·　${a.total}</small></a>`)
   const notes=c.notes.filter(n=>docs?n.kind!=='message':n.kind==='message')
   desk.innerHTML=`<section>${head(docs?'共享知识与项目记忆':'团队留言',`<button class="primary" onclick="newNote('${docs?'doc':'message'}')">${docs?'＋ 添加知识':'发送消息'}</button>`)}
   ${notes.map(n=>`<div class="item"><div class="row actions"><b>${esc(n.project||'公司共享')}</b><small>${n.kind==='memory'?'自动归档':n.target?esc(latest.staff.find(r=>r.id===n.target)?.name||'已删除岗位'):'全体成员'}</small><time class="push">${stamp(n.at)}</time>${n.kind==='doc'?`<button class="link remove" onclick="removeDoc(${n.id})">删除</button>`:''}</div><p class="desc">${esc(n.body)}</p></div>`).join('')||empty('暂无记录')}</section>
@@ -573,7 +1065,7 @@ function portal(page,s,all){
   <div class="table"><table><thead><tr><th>时间</th><th>项目 / 岗位</th><th>模型</th><th>输入</th><th>输出</th><th>估算费用</th><th>状态</th></tr></thead><tbody>${c.calls.map(r=>`<tr><td>${stamp(r.at)}</td><td>${esc(all.find(a=>a.id===r.run)?.title||r.run)}<br><small>${esc(r.role)}</small></td><td>${esc(r.model)}</td><td>${fmt(r.tokensIn)}</td><td>${fmt(r.tokensOut)}</td><td>${r.cost==null?'—':'¥'+r.cost.toFixed(4)}</td><td>${esc(r.status)}</td></tr>`).join('')}</tbody></table></div></section>`
   $('usageRun').onchange=e=>{usageRun=e.target.value;render()}
  }else{
-  desk.innerHTML=`<section>${head('执行与预算')}<form class="pad" id="settingsForm" onsubmit="saveSettings(event)"><label><b>Token 使用策略</b>　<select name="economy"><option value="1" ${c.settings.economy?'selected':''}>节省模式（推荐）</option><option value="0" ${!c.settings.economy?'selected':''}>完整模式</option></select></label><p class="desc">节省模式精简内置岗位指引和共享资料，减少重复派单。自定义提示词、当前需求、代码和验收标准保留。保存后对新任务生效。完整模式会基于同名单页应用的最新版本做局部修改，也可在项目管理中单次使用「完整模式优化」。</p><div class="split">${Object.entries(settingNames).map(([k,v])=>`<label>${v}<input name="${k}" type="number" min="${k==='parallel'?1:0}" max="${k==='parallel'?8:10000000}" step="${k.includes('Price')?'any':1}" value="${c.settings[k]}" required></label>`).join('')}</div><p class="desc">并发只用于同一项目中相互独立的岗位。调用上限填 0 表示不限，达到上限后停止新调用。两项单价均为 0 时关闭估价。单价变更仅影响后续调用。</p><button class="primary">保存设置</button>　<span id="saveResult" class="ok"></span></form></section>`
+  desk.innerHTML=`<section>${head('执行与预算')}<form class="pad" id="settingsForm" onsubmit="saveSettings(event)"><label><b>Token 使用策略</b>　<select name="economy"><option value="1" ${c.settings.economy?'selected':''}>节省模式（推荐）</option><option value="0" ${!c.settings.economy?'selected':''}>完整模式</option></select></label><p class="desc">节省模式精简内置岗位指引和共享资料，减少重复派单。自定义提示词、当前需求、代码和验收标准保留。保存后对新任务生效。完整模式会基于同名单页应用的最新版本做局部修改，也可在项目管理中单次使用「完整模式优化」。</p><div class="split">${Object.entries(settingNames).map(([k,v])=>`<label>${v}<input name="${k}" type="number" min="${k==='parallel'?1:0}" max="${k==='parallel'?8:10000000}" step="${k.includes('Price')?'any':1}" value="${c.settings[k]}" required></label>`).join('')}</div><p class="desc">并发只用于同一项目中相互独立的岗位。调用上限填 0 表示不限，达到上限后停止新调用。两项单价均为 0 时关闭估价。单价变更仅影响后续调用。</p><button class="primary">保存设置</button></form></section>`
  }
 }
 const archive=new Map()
@@ -614,7 +1106,7 @@ function describe(s){
 }
 const route=s=>s.live?'#live':'#history/'+s.id
 const tag=s=>s.live?badge('进行中','go'):s.passed?badge('已完成','ok'):badge('已中止','bad')
-const metric=(k,label,value,color)=>`<div class="metric"><span style="color:${color}">${icon(k)}</span><small>${label}</small><strong style="color:${color}">${value}</strong></div>`
+const metric=(k,label,value,color)=>`<div class="metric" style="--tone:${color}"><span style="color:${color}">${icon(k)}</span><small>${label}</small><strong style="color:${color}">${value}</strong></div>`
 function overview(s,all){
  const working=s.roles.filter(r=>r.active&&latest.staff.some(p=>p.id===r.i)).length
  const latestCompleted=all.find(a=>a.passed)
@@ -690,8 +1182,11 @@ function render(){
  }
  runs=all
  const counts={roles:latest.staff.length,history:all.filter(a=>a.passed).length,live:+s.live}
- $('nav').innerHTML=Object.entries(pages).map(([p,name])=>`<a href="#${p}" class="${page===p?'active':''}">${icon(p)}${name}${p in counts?'<b>'+counts[p]+'</b>':''}</a>`).join('')
+ const labels={home:'工作空间',board:'任务协作',messages:'资源与管理'}
+ $('nav').innerHTML=Object.entries(pages).map(([p,name])=>`${labels[p]?'<div class="navLabel">'+labels[p]+'</div>':''}<a title="${name}" aria-label="${name}" ${page===p?'aria-current="page"':''} href="#${p}" class="${page===p?'active':''}">${icon(p)}<span>${name}</span>${p in counts?'<b>'+counts[p]+'</b>':''}</a>`).join('')
  $('title').textContent=pages[page]
+ $('intro').hidden=page!=='home'
+ $('today').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})
  $('command').hidden=page!=='home'||latest.busy
  $('roles').hidden=page!=='roles'
  $('tasks').hidden=!['history','live'].includes(page)
@@ -718,6 +1213,12 @@ async function poll(){
     if(!archive.has(id))archive.set(id,await get(id))
   }
   if(n!==serial)return
+  const last=s.events.at(-1)
+  if(latest&&!online)notifyUser('已恢复实时连接')
+  if(latest?.id===s.id&&latest.events.length!==s.events.length){
+   if(last?.kind==='done')notifyUser('任务已完成，可查看交付结果')
+   if(last?.kind==='error')fail('任务中止 · '+last.data)
+  }
   latest=s
   online=true
   $('status').className=''
@@ -728,12 +1229,14 @@ async function poll(){
  }catch(e){
   if(n!==serial)return
   console.error(e)
+  if(online)fail('后台连接中断，正在自动重试')
   online=false;key=''
+  if(!latest)$('desk').innerHTML='<section class="empty"><h2>暂时无法连接本地服务</h2><p>正在自动重试，请确认后台服务已启动。</p><button onclick="poll()">重新连接</button></section>'
   $('status').className='off';$('status').textContent='连接中断';$('new').disabled=true
  }
 }
 $('full').innerHTML=icon('full')
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+$('full').onclick=async()=>{try{await (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())}catch{fail('无法切换全屏，请检查浏览器权限')}}
 window.onhashchange=()=>{
  if(latest)render()
  $('detail').scrollTop=0

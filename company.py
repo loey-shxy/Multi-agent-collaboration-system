@@ -1,5 +1,6 @@
 """Local workspace, shared context, metering and project releases."""
 import contextlib
+from datetime import date, timedelta
 import hashlib
 import json
 import math
@@ -31,9 +32,25 @@ def settings(db):
     row=db.execute("SELECT body FROM config WHERE id=1").fetchone()
     return DEFAULTS|json.loads(row[0]) if row else DEFAULTS.copy()
 
+def token_history(db):
+    today=date.today()
+    start=today-timedelta(days=29)
+    days=[dict(day=(start+timedelta(days=i)).isoformat(),roles=[],missing=0) for i in range(30)]
+    rows=db.execute("""SELECT date(at,'unixepoch','localtime') day,role,
+                       sum(tokensIn) inputs,sum(tokensOut) outputs,
+                       count(*)-count(tokensIn + tokensOut) missing
+                       FROM calls WHERE at>=? AND at<? GROUP BY day,role ORDER BY day,role""",
+                    (time.mktime(start.timetuple()),time.mktime((today+timedelta(days=1)).timetuple())))
+    for row in rows:
+        bucket=days[(date.fromisoformat(row["day"])-start).days]
+        bucket["missing"]+=row["missing"]
+        if row["inputs"] is not None or row["outputs"] is not None:
+            bucket["roles"].append(dict(role=row["role"],inputs=row["inputs"] or 0,outputs=row["outputs"] or 0))
+    return days
+
 def board(root):
     with database(root) as db:
-        return dict(settings=settings(db),
+        return dict(settings=settings(db),tokenHistory=token_history(db),
             notes=[dict(r) for r in db.execute("SELECT * FROM notes ORDER BY id DESC LIMIT 500")],
             calls=[dict(r) for r in db.execute("SELECT * FROM calls ORDER BY id DESC LIMIT 500")],
             usage=[dict(r) for r in db.execute("SELECT run,role,count(*) calls,count(tokensIn + tokensOut) measured,sum(tokensIn) inputs,sum(tokensOut) outputs FROM calls GROUP BY run,role ORDER BY max(id) DESC")],

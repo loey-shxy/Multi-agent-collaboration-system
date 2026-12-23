@@ -13,6 +13,26 @@ from journal import history
 
 
 class CompanyTests(unittest.TestCase):
+    def test_chart_local_days_and_full_history(self):
+        import time
+        today=company.date.today()
+        def row(age,role,inp,out):
+            at=time.mktime((today-company.timedelta(days=age)).timetuple())
+            return ("run",role,"demo",at,"完成",inp,out,None)
+        with company.database(self.root,True) as db:
+            db.executemany("INSERT INTO calls VALUES(NULL,?,?,?,?,?,?,?,?)",
+                [row(30,"old",700,200),row(29,"UI",100,1),row(7,"UI",20,2),
+                 row(6,"QA",30,3),row(0,"QA",None,None)]+[row(0,"dev",2,1)]*501)
+        days=company.board(self.root)["tokenHistory"]
+        self.assertEqual(len(days),30)
+        self.assertEqual(days[-1]["day"],today.isoformat())
+        self.assertEqual(days[-1]["missing"],1)
+        self.assertEqual(days[-2]["roles"],[])
+        def total(n):
+            return sum(r["inputs"]+r["outputs"] for d in days[-n:] for r in d["roles"])
+        self.assertEqual(total(7),1536)
+        self.assertEqual(total(30),1659)
+
     def setUp(self):
         temp=tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
