@@ -10,3 +10,8 @@ company.sqlite*
 projects/
 node_modules/
 runs/*/release.zip
+
+dist/
+/dashboard.html
+
+runs/*/homepage.jpg

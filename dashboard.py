@@ -2,6 +2,8 @@
 from datetime import datetime
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import base64
+import os
 import json
 import re
 import threading
@@ -45,7 +47,7 @@ def snapshot(name):
     profile=folder/"team.json" if folder else None
     project=json.loads(profile.read_text(encoding="utf8")) if profile and profile.exists() else dict(mode="race",roles=staffing.historical())
     return dict(company=company.board(team.ROOT) if not name else None,project=project,staff=staffing.load(team.ROOT)["roles"] if not name else [],runs=[p.name for p in paths],id=folder.name if folder else "",
-                legacy=legacy,events=events,busy=active,default=team.TASK)
+                preview=bool(folder and (folder/"homepage.jpg").is_file()),legacy=legacy,events=events,busy=active,default=team.TASK)
 
 
 def run(task,folder,mode,people,project,base_commit,lean):
@@ -66,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type",("text/html" if html else "application/json")+"; charset=utf-8")
         self.send_header("Cache-Control","no-store")
         self.send_header("X-Frame-Options","DENY")
-        self.send_header("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:")
+        self.send_header("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:")
         self.send_header("Content-Length",str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -74,6 +76,22 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host")!=self.server.host:
             return self.reply({},403)
+        if self.path.startswith("/preview/"):
+            folder = next((p for p in folders() if self.path.partition("?")[0] == "/preview/" + p.name), None)
+            if not folder or folder.is_symlink():
+                return self.reply({}, 404)
+            path = folder / "homepage.jpg"
+            if not path.is_file() or path.is_symlink():
+                return self.reply({}, 404)
+            data = path.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if self.path.startswith("/download/"):
             folder=next((p for p in folders() if self.path=="/download/"+p.name),None)
             if folder and (folder/"release.zip").is_file() and history(folder)[-1]["kind"]=="done":
@@ -87,19 +105,33 @@ class Handler(BaseHTTPRequestHandler):
                 return
             return self.reply({},404)
         if self.path=="/":
-            return self.reply((team.ROOT/"dashboard.html").read_bytes())
+            return self.reply((team.ROOT/"dist"/"index.html").read_bytes())
         if self.path=="/state" or self.path.startswith("/state?"):
             return self.reply(snapshot(self.path.partition("?")[2]))
         self.reply({},404)
 
     def do_POST(self):
         global worker
-        if (self.path not in ("/build","/roles","/company") or self.headers.get("Host")!=self.server.host or
+        if (self.path not in ("/build","/roles","/company","/preview") or self.headers.get("Host")!=self.server.host or
             self.headers.get("Origin")!="http://"+self.server.host or
             self.headers.get("Content-Type")!="application/json"):
             return self.reply({},403)
         try:
             size=int(self.headers.get("Content-Length",0))
+            if self.path == "/preview":
+                if not 0 < size <= 8 * 1024 * 1024:
+                    raise ValueError("截图过大")
+                obj = json.loads(self.rfile.read(size))
+                folder = next((p for p in folders() if p.name == obj.get("id")), None)
+                if not folder or folder.is_symlink():
+                    raise ValueError("项目版本不存在")
+                data = base64.b64decode(obj["image"], validate=True)
+                if not data.startswith(b"\xff\xd8\xff") or not data.endswith(b"\xff\xd9"):
+                    raise ValueError("截图格式无效")
+                with tempfile.NamedTemporaryFile(dir=folder, delete=False) as temp:
+                    temp.write(data)
+                Path(temp.name).replace(folder / "homepage.jpg")
+                return self.reply({"ok": True})
             if not 0<size<=32768:
                 raise ValueError("请求过长")
             obj=json.loads(self.rfile.read(size))
@@ -158,7 +190,24 @@ class Handler(BaseHTTPRequestHandler):
         self.reply({"id":folder.name},202)
 
 
+def ensure_frontend():
+    root = team.ROOT
+    output = root / "dist" / "index.html"
+    sources = [root / name for name in ("index.html", "package.json", "package-lock.json",
+                                       "vite.config.ts", "tsconfig.json")]
+    sources.extend((root / "src").rglob("*"))
+    if output.exists() and all(path.stat().st_mtime <= output.stat().st_mtime for path in sources):
+        return
+    npm = "npm.cmd" if os.name == "nt" else "npm"
+    manifest = json.loads((root / "package.json").read_text(encoding="utf8"))
+    packages = [*manifest["dependencies"], *manifest["devDependencies"]]
+    if any(not (root / "node_modules" / package / "package.json").exists() for package in packages):
+        subprocess.run([npm, "ci"], cwd=root, check=True)
+    subprocess.run([npm, "run", "build"], cwd=root, check=True)
+
+
 if __name__=="__main__":
+    ensure_frontend()
     ThreadingHTTPServer.allow_reuse_address=False
     port=int(sys.argv[1]) if len(sys.argv)>1 else 8766
     url=f"http://127.0.0.1:{port}"

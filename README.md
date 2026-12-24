@@ -1,10 +1,20 @@
 # AI Company 本地协作平台
 
-双击 Dashboard.bat 启动，浏览器打开 http://127.0.0.1:8766/ 。工作台输入需求，选择项目名称和交付方式，确认本轮岗位后开始。可在项目管理中选择新迭代。沿用同一项目名会使用同一 Git 仓库、历史记忆和当前单页源码。不同项目请使用不同名称。
+双击 Dashboard.bat 启动，浏览器打开 http://127.0.0.1:8766/ 。工作台输入需求，选择项目名称和 Token 模式，确认本轮岗位后开始。可在项目管理中选择新迭代。沿用同一项目名会使用同一 Git 仓库、历史记忆和当前单页源码。不同项目请使用不同名称。
 
 ## 运行条件
 
-需要 Python 3.10+、Git 及已登录的 Codex CLI。单页应用测试另需 Node.js 20+、Edge 和 playwright-core，首次安装在本目录运行 npm ci --ignore-scripts。程序仅监听本机，不能作为多用户公开服务。
+需要 Python 3.10+、Git 及已登录的 Codex CLI。首次构建前端需要 Node.js 22.12+ 和 npm。浏览器测试默认使用 Edge。程序仅监听本机，不能作为多用户公开服务。
+
+## 前端开发与验证
+
+在 RaceTeam 目录执行命令。Dashboard.bat 启动时会在缺少依赖或前端源码更新时准备构建。Python 提供 `dist/index.html`，日常使用无需单独启动 Vite。
+
+- `npm ci` 安装锁定的依赖。开发时先启动 Python 后端，再运行 `npm run dev`，访问 http://127.0.0.1:5173/ 。Vite 将请求转发至本机 8766 端口。
+- `npm run format` 格式化前端源码。用 `npm run format:check` 和 `npm run lint` 检查提交内容。
+- `npm run build` 先运行 vue-tsc，再构建单文件页面。
+- 构建后运行 `npm run test:ui`。浏览器测试读取本地构建产物并拦截所有网络请求，使用模拟数据，不触发 AI 任务。可以设置环境变量 `BROWSER_CHANNEL=chrome` 切换浏览器。
+- `src/router` 管理页面地址，`src/views` 存放页面，`src/components` 存放共享组件。请求集中在 `src/api`，轮询、业务状态和弹窗流程由 `src/stores` 管理。
 
 ## 数据和交付
 

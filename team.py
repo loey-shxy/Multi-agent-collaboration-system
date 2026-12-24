@@ -429,7 +429,7 @@ def build(task, folder, mode="race", people=None, project="", base_commit="", le
                             previous.write_text(html,encoding="utf8")
                         record(folder,"output",3,cycle,dict(summary=app.get("summary","已生成源码")))
                         record(folder,"testing",0,cycle)
-                        result=company.checks(html)
+                        result=company.checks(html, folder)
                         save(folder/"tests.json",result)
                         record(folder,"check",0,cycle,result)
                         if not result["errors"]:

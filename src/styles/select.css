@@ -1,0 +1,128 @@
+/* Element Plus 浮层挂载在 body 下，与表单共用同一套配色。 */
+.el-select .el-select__wrapper,
+.projectNameInput .el-input__wrapper {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d8deea;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 1px 2px #19223806;
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  align-items: center;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.heading .el-select .el-select__wrapper {
+  min-height: 34px;
+  font-size: 13px;
+}
+.el-select .el-select__wrapper.is-hovering:not(.is-disabled),
+.projectNameInput .el-input__wrapper:hover {
+  border-color: #a6a9e8;
+  box-shadow: 0 1px 2px #19223806;
+}
+.el-select .el-select__wrapper.is-focused:not(.is-disabled),
+.projectNameInput .el-input__wrapper.is-focus {
+  border-color: #7067ed;
+  box-shadow: 0 0 0 3px #6156ed1c;
+}
+.el-select .el-select__wrapper.is-disabled,
+.projectNameInput .el-input.is-disabled .el-input__wrapper {
+  background: #f5f7fb;
+  cursor: not-allowed;
+}
+.el-select .el-select__placeholder:not(.is-transparent) {
+  color: var(--text);
+  font-weight: 400;
+}
+.el-autocomplete.projectNameInput {
+  display: flex;
+  margin: 7px 0;
+  width: 100%;
+}
+.companyDialog .projectNameInput .el-input {
+  margin: 0;
+}
+.projectNameInput .el-input__inner {
+  height: 36px;
+  font-weight: 400;
+}
+.projectNameInput .el-input__inner::placeholder {
+  color: #8a96ac;
+}
+.projectChevron,
+.el-select .el-select__caret {
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: #687590;
+  cursor: pointer;
+}
+.el-select .el-select__caret svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 45;
+}
+.projectNameInput[aria-expanded='true'] .projectChevron {
+  transform: rotate(180deg);
+}
+.projectNameInput .el-input.is-disabled .projectChevron {
+  pointer-events: none;
+}
+.el-popper:is(.el-select__popper, .projectSuggestions) {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: 0 10px 28px #19223c20;
+}
+:is(.el-select__popper, .projectSuggestions) .el-popper__arrow {
+  display: none;
+}
+.el-select-dropdown .el-select-dropdown__wrap,
+.projectSuggestions .el-autocomplete-suggestion__wrap {
+  max-height: min(320px, 45dvh);
+  padding: 0;
+}
+.el-select-dropdown .el-select-dropdown__list,
+.projectSuggestions .el-autocomplete-suggestion__list {
+  padding: 5px;
+}
+.el-select-dropdown .el-select-dropdown__item,
+.projectSuggestions .el-autocomplete-suggestion__list li {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  height: auto;
+  line-height: 20px;
+  padding: 8px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 7px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+}
+.el-select-dropdown .el-select-dropdown__item:is(.is-hovering, :hover),
+.projectSuggestions .el-autocomplete-suggestion__list li:is(.highlighted, :hover) {
+  background: #f4f5ff;
+  color: var(--a);
+}
+.el-select-dropdown .el-select-dropdown__item.is-selected {
+  background: #efefff;
+  color: var(--a);
+  font-weight: 550;
+}
+.el-select-dropdown .el-select-dropdown__item.is-selected::after {
+  content: '';
+  width: 5px;
+  height: 10px;
+  flex: none;
+  margin-left: auto;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}

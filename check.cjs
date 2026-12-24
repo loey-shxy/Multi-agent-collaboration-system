@@ -16,6 +16,9 @@ const html=require('fs').readFileSync(0,'utf8')
    await page.goto('https://preview.invalid/')
    if(!await page.title()||!(await page.locator('body').innerText()).trim())result.errors.push('页面标题或正文为空')
    if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3))result.errors.push(width+'px 出现横向溢出')
+   if(width===1280 && process.argv[2] && !result.errors.length){
+    await page.screenshot({path:process.argv[2],type:'jpeg',quality:86,animations:'disabled',timeout:3000}).catch(()=>{})
+   }
    const control=page.locator('[data-smoke]').first()
    if(await control.count()){
     const before=await page.locator('body').innerHTML()

@@ -145,11 +145,16 @@ def finish(root,ticket,status,stdout):
     with database(root,True) as db:
         db.execute("UPDATE calls SET status=?,tokensIn=?,tokensOut=?,cost=? WHERE id=?",(status,inp,out,cost,call_id))
 
-def checks(html):
+def checks(html, folder=None):
     if not isinstance(html,str) or len(html)>500000 or '<html' not in html.lower():
         return {"errors":["需要完整单页 HTML 文档"]}
     try:
-        proc=subprocess.run(["node",str(HERE/"check.cjs")],input=html.encode(),capture_output=True,timeout=45,cwd=HERE)
+        command = ["node", str(HERE / "check.cjs")]
+        if folder is not None:
+            preview = folder / "homepage.jpg"
+            preview.unlink(missing_ok=True)
+            command.append(str(preview.resolve()))
+        proc=subprocess.run(command,input=html.encode(),capture_output=True,timeout=45,cwd=HERE)
         if proc.returncode:
             return {"errors":["浏览器测试失败 "+proc.stderr.decode(errors="replace")[:350]]}
         return json.loads(proc.stdout)
